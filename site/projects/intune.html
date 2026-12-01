@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intune Endpoint Management · Nazmul Haque</title>
+<meta name="description" content="A Windows 11 machine enrolled, kept compliant and managed from the cloud with Intune. A lab case study.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="w">
+<div class="nav"><a class="logo" href="/"><span class="mark">NH</span>Nazmul Haque</a><div class="links"><a href="/#work">Work</a><a href="/#cred">Credentials</a><a href="/#about">About</a><a class="btn" style="padding:8px 16px" href="/#contact">Contact</a></div></div>
+<div class="line"></div>
+
+<div style="padding:48px 0 28px">
+<div class="row" style="gap:10px;align-items:center"><span class="st">Lab environment</span><span class="tag" style="margin:0">ENDPOINTS</span></div>
+<h1 style="font-size:52px;margin:18px 0">Intune Endpoint Management</h1>
+<p class="lead" style="font-size:19px;max-width:720px">A Windows 11 machine enrolled, kept compliant and managed from the cloud, the way an IT team manages a fleet of laptops.</p>
+</div>
+<div class="box stats">
+<div><span class="m">Role</span>Designed and built it alone</div>
+<div><span class="m">Environment</span>Windows 11 VM + Microsoft 365 trial</div>
+<div><span class="m">Tools</span>Intune, Entra ID, Company Portal</div>
+<div><span class="m">Evidence</span><a href="#">GitLab repo →</a></div>
+</div>
+
+<div class="row page">
+<div class="side m"><a href="#problem">01 Problem</a><a href="#architecture">02 Architecture</a><a href="#start">03 Before you start</a><a href="#build">04 Build steps</a><a href="#fixed">05 Problems fixed</a><a href="#testing">06 Testing</a><a href="#security">07 Security</a><a href="#scripts">08 Scripts</a><a href="#lessons">09 Lessons</a></div>
+<div class="main">
+
+<h2 class="sec s" id="problem" style="margin-top:56px">01 Business problem</h2>
+<p>[TWO SENTENCES: a company with N laptops where nobody knows which are encrypted or patched, and new hires wait days for a working machine.]</p>
+
+<h2 class="sec s" id="architecture">02 Architecture</h2>
+<div class="ph" style="min-height:280px">Your own diagram: Windows 11 VM → Entra join → Intune → compliance policy → Conditional Access</div>
+
+<h2 class="sec s" id="start">03 Before you start</h2>
+<div class="box y"><b>Check the license first.</b><p style="margin:6px 0 0">Intune and Conditional Access need Microsoft 365 Business Premium. Confirm your trial plan before spending a day on this lab.</p></div>
+<div class="ph">Screenshot: Licenses page showing the plan</div>
+
+<h2 class="sec s" id="build">04 Build steps</h2>
+<div class="box step"><span class="num">1</span><b>Create a device group and assign the license</b><p style="margin-top:10px">[WHAT YOU DID AND WHY.]</p><div class="ph">Screenshot: dynamic device group</div></div>
+<div class="box step"><span class="num">2</span><b>Join the Windows 11 VM to Entra ID and confirm enrollment</b><p style="margin-top:10px">[WHAT YOU DID AND WHY.]</p><div class="ph">Screenshot: device visible in Intune</div></div>
+<div class="box step"><span class="num">3</span><b>Write a compliance policy</b><p style="margin-top:10px">[WHICH RULES: BitLocker, minimum OS version, password, Defender.]</p><div class="ph">Screenshot: policy settings</div></div>
+<div class="box step"><span class="num">4</span><b>Push a configuration profile</b><p style="margin-top:10px">[WHAT YOU CONFIGURED.]</p><div class="ph">Screenshot: profile assigned and succeeded</div></div>
+<div class="box step"><span class="num">5</span><b>Deploy an app and require compliance for sign-in</b><p style="margin-top:10px">[WHICH APP, AND THE CONDITIONAL ACCESS RULE.]</p><div class="ph">Screenshot: app installed on the device</div></div>
+
+<h2 class="sec s" id="fixed">05 Problems I fixed</h2>
+<div class="tr m"><span>Symptom</span><span>Cause</span><span>Fix</span></div>
+<div class="tr"><span>[WHAT YOU SAW]</span><span>[ROOT CAUSE]</span><span>[WHAT YOU CHANGED]</span></div>
+<div class="tr"><span>[WHAT YOU SAW]</span><span>[ROOT CAUSE]</span><span>[WHAT YOU CHANGED]</span></div>
+<div class="ph">Screenshot: the error, then the fixed state</div>
+
+<h2 class="sec s" id="testing">06 Testing</h2>
+<div class="tr"><span>A device without encryption shows Non-compliant</span><span>[RESULT]</span></div>
+<div class="tr"><span>A non-compliant device is blocked from Microsoft 365</span><span>[RESULT]</span></div>
+<div class="tr"><span>Fixing the setting turns it Compliant</span><span>[RESULT AND TIME]</span></div>
+
+<h2 class="sec s" id="security">07 Security decisions</h2>
+<p>[WHY: encryption required, grace period length, which users are in scope, a test group before everyone.]</p>
+
+<h2 class="sec s" id="scripts">08 Scripts and exports</h2>
+<div class="code"><span class="m">scripts/export-compliance.ps1</span><pre>Get-MgDeviceManagementManagedDevice | Select DeviceName, ComplianceState, OperatingSystem</pre></div>
+<div class="box y" style="margin-top:16px"><b>Export before the trial ends.</b><p style="margin:6px 0 0">Save every policy as JSON and keep the screenshots in the repo. The tenant disappears, the evidence stays.</p></div>
+
+<h2 class="sec s" id="lessons">09 Lessons learned</h2>
+<p>[WHAT YOU WOULD DO DIFFERENTLY WITH 500 DEVICES.]</p>
+
+<div class="box row" style="margin:48px 0 64px;justify-content:space-between"><b>Next project: PowerShell Onboarding</b><a href="#">Coming next →</a></div>
+</div>
+</div>
+
+<div class="foot m"><span>Nazmul Haque · Naila, Germany</span><span><a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></span></div>
+</div>
+</body>
+</html>

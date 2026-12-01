@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hybrid Identity and Microsoft 365 · Nazmul Haque</title>
+<meta name="description" content="On-premises Active Directory synced to Entra ID with licensing, MFA and Conditional Access. A lab case study.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="w">
+<div class="nav"><a class="logo" href="/"><span class="mark">NH</span>Nazmul Haque</a><div class="links"><a href="/#work">Work</a><a href="/#cred">Credentials</a><a href="/#about">About</a><a class="btn" style="padding:8px 16px" href="/#contact">Contact</a></div></div>
+<div class="line"></div>
+
+<div style="padding:48px 0 28px">
+<div class="row" style="gap:10px;align-items:center"><span class="st">Lab environment</span><span class="tag" style="margin:0">IDENTITY</span></div>
+<h1 style="font-size:52px;margin:18px 0">Hybrid Identity and Microsoft 365 Administration</h1>
+<p class="lead" style="font-size:19px;max-width:720px">On-premises Active Directory synced to Entra ID on my own domain, with licensing, MFA and Conditional Access.</p>
+</div>
+<div class="box stats">
+<div><span class="m">Role</span>Designed and built it alone</div>
+<div><span class="m">Environment</span>Hyper-V + Microsoft 365 trial</div>
+<div><span class="m">Tools</span>AD DS, Entra Connect, PowerShell</div>
+<div><span class="m">Evidence</span><a href="#">GitLab repo →</a></div>
+</div>
+
+<div class="row page">
+<div class="side m"><a href="#problem">01 Problem</a><a href="#architecture">02 Architecture</a><a href="#build">03 Build steps</a><a href="#fixed">04 Problems fixed</a><a href="#testing">05 Testing</a><a href="#security">06 Security</a><a href="#scripts">07 Scripts</a><a href="#lessons">08 Lessons</a></div>
+<div class="main">
+
+<h2 class="sec s" id="problem" style="margin-top:56px">01 Business problem</h2>
+<p>[TWO SENTENCES: the fictional company, its size, and what was wrong with its identity setup.]</p>
+
+<h2 class="sec s" id="architecture">02 Architecture</h2>
+<div class="ph" style="min-height:300px">Your own diagram: Domain Controller → Entra Connect → Entra ID → Microsoft 365 → Windows 11 client</div>
+<p>[ONE PARAGRAPH: why this design, and what each component does.]</p>
+
+<h2 class="sec s" id="build">03 Build steps</h2>
+<div class="box step"><span class="num">1</span><b>Verify the custom domain in Entra ID</b><p style="margin-top:10px">[WHAT YOU DID AND WHY.]</p><div class="ph">Screenshot: domain shown as Verified</div></div>
+<div class="box step"><span class="num">2</span><b>Set the UPN suffix and run Entra Connect</b><p style="margin-top:10px">[WHAT YOU DID AND WHY.]</p><div class="ph">Screenshot: Entra Connect sync healthy</div></div>
+<div class="box step"><span class="num">3</span><b>Assign licenses by group, enforce MFA</b><p style="margin-top:10px">[WHAT YOU DID AND WHY.]</p><div class="ph">Screenshot: Conditional Access policy</div></div>
+
+<h2 class="sec s" id="fixed">04 Problems I fixed</h2>
+<div class="tr m"><span>Symptom</span><span>Cause</span><span>Fix</span></div>
+<div class="tr"><span>[WHAT YOU SAW]</span><span>[ROOT CAUSE]</span><span>[WHAT YOU CHANGED]</span></div>
+<div class="tr"><span>[WHAT YOU SAW]</span><span>[ROOT CAUSE]</span><span>[WHAT YOU CHANGED]</span></div>
+<div class="ph">Screenshot: the error message, then the fixed state</div>
+
+<h2 class="sec s" id="testing">05 Testing</h2>
+<div class="tr"><span>New AD user appears in Entra ID</span><span>[RESULT AND TIME]</span></div>
+<div class="tr"><span>User signs in and gets the MFA prompt</span><span>[RESULT]</span></div>
+<div class="tr"><span>Disabled user can no longer sign in</span><span>[RESULT]</span></div>
+
+<h2 class="sec s" id="security">06 Security decisions</h2>
+<p>[WHY: MFA for all users, a break-glass admin account, least-privilege admin roles, no standing global admin for daily work.]</p>
+
+<h2 class="sec s" id="scripts">07 Scripts</h2>
+<div class="code"><span class="m">scripts/get-enabled-users.ps1</span><pre>Get-MgUser -Filter "accountEnabled eq true" | Select DisplayName, UserPrincipalName</pre></div>
+<p style="margin-top:10px"><a href="#">All scripts and JSON exports on GitLab →</a></p>
+
+<h2 class="sec s" id="lessons">08 Lessons learned</h2>
+<p>[WHAT YOU WOULD DO DIFFERENTLY IN A REAL COMPANY.]</p>
+
+<div class="box row" style="margin:48px 0 64px;justify-content:space-between"><b>Next project: Intune Endpoint Management</b><a href="/projects/intune.html">Continue →</a></div>
+</div>
+</div>
+
+<div class="foot m"><span>Nazmul Haque · Naila, Germany</span><span><a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></span></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,20 @@
+services:
+  nazmul-site:
+    image: nginx:alpine
+    container_name: nazmul-site
+    restart: unless-stopped
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
+    networks:
+      - web
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=web
+      - traefik.http.routers.nazmul.rule=Host(`nazmul.kelenva.com`)
+      - traefik.http.routers.nazmul.entrypoints=websecure
+      - traefik.http.routers.nazmul.tls=true
+      - traefik.http.services.nazmul.loadbalancer.server.port=80
+
+networks:
+  web:
+    external: true
