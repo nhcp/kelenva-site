@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 
-const email = 'CHANGE-ME@example.com';
+const email = 'nhcp@live.com';
 
 const all = (await getCollection('projects', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
@@ -13,7 +13,14 @@ const selected = all
   .sort((a, b) => Number(b.data.featured) - Number(a.data.featured))
   .slice(0, 4);
 const building = all.filter((p) => p.data.status === 'in-progress');
-const broke: { lab: string; symptom: string; fix: string; href: string }[] = [];
+const broke: { lab: string; symptom: string; fix: string; href: string }[] = [
+  {
+    lab: 'Restauranty on Kubernetes',
+    symptom: 'Services crash-looping after deployment',
+    fix: 'Traced with kubectl logs: a shared JWT secret was set for one service and missed on the other two',
+    href: '/projects/restauranty/',
+  },
+];
 ---
 <BaseLayout title="Nazmul Haque · IT Infrastructure and Cloud">
   <div class="row hero">
@@ -48,7 +55,7 @@ const broke: { lab: string; symptom: string; fix: string; href: string }[] = [];
       <h2 class="sec" style="margin-top:72px">What broke, and how I fixed it.</h2>
       <p>The part that shows how I troubleshoot. Each line links to the full write-up.</p>
       <div style="margin-top:16px">
-        <div class="tr m"><span>Lab</span><span>Symptom</span><span>Fix</span></div>
+        <div class="tr m"><span>Project</span><span>Symptom</span><span>Cause and fix</span></div>
         {broke.map((b) => (
           <div class="tr"><span>{b.lab}</span><span>{b.symptom}</span><span><a href={b.href}>{b.fix} →</a></span></div>
         ))}

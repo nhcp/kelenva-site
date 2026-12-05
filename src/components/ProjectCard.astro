@@ -3,7 +3,7 @@ const { project } = Astro.props;
 const d = project.data;
 ---
 <a class="box card" href={`/projects/${project.slug}/`}>
-  {d.coverImage ? <img class="cover" src={d.coverImage} alt="" loading="lazy" /> : <div class="ph cover">Screenshot to add</div>}
+  {d.coverImage && <img class="cover" src={d.coverImage} alt="" loading="lazy" />}
   <div>
     {d.status === 'in-progress' && <span class="st">In progress</span>}
     {d.tags.slice(0, 3).map((t) => <span class="tag">{t}</span>)}

@@ -10,6 +10,7 @@ const {
   title,
   description = 'IT infrastructure and cloud engineer in Germany. Microsoft identity, endpoints, servers and Kubernetes, with screenshots and scripts for every project.',
 } = Astro.props;
+const url = Astro.url.href;
 ---
 <!doctype html>
 <html lang="en">
@@ -18,7 +19,14 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Nazmul Haque" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta name="twitter:card" content="summary" />
   </head>
   <body>
     <header class="w">
@@ -28,7 +36,6 @@ const {
           <a href="/projects/">Work</a>
           <a href="/#cred">Credentials</a>
           <a href="/#about">About</a>
-          <span class="m"><b>EN</b> | <a href="#">DE</a></span>
           <a class="btn" style="padding:8px 16px" href="/#contact">Contact</a>
         </div>
       </div>
