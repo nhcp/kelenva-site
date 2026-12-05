@@ -1,74 +1,14 @@
 ---
-interface Props {
-  title: string;
-  summary: string;
-  tags: string[];
-  slug: string;
-}
-const { title, summary, tags, slug } = Astro.props;
+const { project } = Astro.props;
+const d = project.data;
 ---
-<a href={`/projects/${slug}`} class="project-card">
-  <div class="card-head">
-    <span class="status-dot"></span>
-    <span class="card-title">{title}</span>
+<a class="box card" href={`/projects/${project.slug}/`}>
+  {d.coverImage ? <img class="cover" src={d.coverImage} alt="" loading="lazy" /> : <div class="ph cover">Screenshot to add</div>}
+  <div>
+    {d.status === 'in-progress' && <span class="st">In progress</span>}
+    {d.tags.slice(0, 3).map((t) => <span class="tag">{t}</span>)}
   </div>
-  <p class="card-summary">{summary}</p>
-  <div class="tag-row">
-    {tags.map((tag) => <span class="docker-tag">{tag.toLowerCase().replace(/\s+/g, '-')}</span>)}
-  </div>
+  <h3>{d.title}</h3>
+  <p>{d.summary}</p>
+  <span class="more">Read the case study →</span>
 </a>
-
-<style>
-  .project-card {
-    display: block;
-    text-decoration: none;
-    color: inherit;
-    background: var(--bg-surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1.25rem 1.4rem;
-    transition: border-color 0.15s ease, transform 0.15s ease;
-  }
-  .project-card:hover {
-    border-color: var(--accent-teal);
-    transform: translateY(-2px);
-  }
-  .card-head {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 0.6rem;
-  }
-  .status-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #4ADE80;
-    flex-shrink: 0;
-  }
-  .card-title {
-    font-family: var(--font-mono);
-    font-weight: 600;
-    font-size: 1.05rem;
-  }
-  .card-summary {
-    color: var(--text-muted);
-    font-size: 0.9rem;
-    line-height: 1.5;
-    margin: 0 0 1rem;
-  }
-  .tag-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-  }
-  .docker-tag {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    color: var(--accent-teal);
-    background: rgba(94, 234, 212, 0.1);
-    border: 1px solid rgba(94, 234, 212, 0.25);
-    padding: 0.2rem 0.55rem;
-    border-radius: 999px;
-  }
-</style>

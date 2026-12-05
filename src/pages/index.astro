@@ -1,133 +1,103 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import ProjectGrid from '../components/ProjectGrid.astro';
 import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
 
-const allProjects = await getCollection('projects');
-const featured = allProjects.filter((p) => p.data.featured);
+const email = 'CHANGE-ME@example.com';
+
+const all = (await getCollection('projects', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+const selected = all
+  .filter((p) => p.data.status === 'complete')
+  .sort((a, b) => Number(b.data.featured) - Number(a.data.featured))
+  .slice(0, 4);
+const building = all.filter((p) => p.data.status === 'in-progress');
+const broke: { lab: string; symptom: string; fix: string; href: string }[] = [];
 ---
-<BaseLayout title="Nazmul — DevOps & Cloud Engineer">
-  <section class="terminal-hero">
-    <div class="terminal-bar">
-      <span class="dot red"></span>
-      <span class="dot amber"></span>
-      <span class="dot green"></span>
-      <span class="terminal-title">nazmul@kelenva:~</span>
-    </div>
-    <div class="terminal-body">
-      <p class="line"><span class="prompt">$</span> whoami</p>
-      <h1 class="typed-name">Nazmul<span class="cursor">▌</span></h1>
-      <p class="line comment"># DevOps &amp; Cloud Engineer — Docker · Kubernetes · Terraform · AWS</p>
-      <div class="cta-row">
-        <a href="/cv.pdf" class="cmd-btn primary">./download-cv.sh</a>
-        <a href="/projects" class="cmd-btn">cat projects/</a>
-        <a href="https://github.com/nhcp" class="cmd-btn">ssh github.com/nhcp</a>
+<BaseLayout title="Nazmul Haque · IT Infrastructure and Cloud">
+  <div class="row hero">
+    <div class="g">
+      <div class="m" style="margin-bottom:20px">IT infrastructure · Cloud · Germany</div>
+      <h1>Most IT portfolios list tools.<br /><span class="hl">I show the proof.</span></h1>
+      <p class="lead">I administer Microsoft identity, endpoints and servers, and I deploy to Kubernetes. Every project has my own screenshots, the scripts, and the problems I fixed.</p>
+      <div class="row" style="gap:12px;margin-top:26px">
+        <a class="btn y" href="/projects/">See the work</a>
+        <a class="btn" href="/cv.pdf">Download CV</a>
       </div>
     </div>
-  </section>
+    {building.length > 0 && (
+      <div class="box g" style="flex-basis:360px">
+        <div class="m">Right now</div>
+        <h3 style="font-size:22px;margin:12px 0 4px">Building and documenting</h3>
+        {building.map((p) => (
+          <div class="tr"><span><a href={`/projects/${p.slug}/`}>{p.data.title}</a></span><span><span class="st">In progress</span></span></div>
+        ))}
+        <p style="margin:12px 0 0;font-size:14px">A case study moves to Selected work when it is complete.</p>
+      </div>
+    )}
+  </div>
 
-  <section class="featured">
-    <h2 class="section-title"><span class="prompt">$</span> ls projects/ --featured</h2>
-    <ProjectGrid projects={featured} />
-  </section>
+  <div class="box row" style="align-items:center;gap:12px 28px">
+    <span class="m"><b>Auf Deutsch</b></span>
+    <p style="margin:0;flex:1 1 420px;font-size:15px">Ich bin IT-Infrastruktur- und Cloud-Engineer mit Erfahrung in QA und IT-Support. Hier zeige ich meine Labs mit eigenen Screenshots, Skripten und den Fehlern, die ich gelöst habe. Ich suche eine Stelle als Hybrid- oder Junior-Cloud-Engineer in Deutschland.</p>
+  </div>
+
+  {broke.length > 0 && (
+    <section>
+      <h2 class="sec" style="margin-top:72px">What broke, and how I fixed it.</h2>
+      <p>The part that shows how I troubleshoot. Each line links to the full write-up.</p>
+      <div style="margin-top:16px">
+        <div class="tr m"><span>Lab</span><span>Symptom</span><span>Fix</span></div>
+        {broke.map((b) => (
+          <div class="tr"><span>{b.lab}</span><span>{b.symptom}</span><span><a href={b.href}>{b.fix} →</a></span></div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <h2 class="sec" id="work">Selected work.</h2>
+  <p>Finished projects only. Each one is a lab or a deployment I built myself.</p>
+  <div class="cards" style="margin-top:24px">
+    {selected.map((p) => <ProjectCard project={p} />)}
+  </div>
+  <p style="margin-top:18px"><a href="/projects/">All projects →</a></p>
+
+  <h2 class="sec">What I administer.</h2>
+  <div class="cols" style="margin-top:20px">
+    <div><b>Identity</b><p>AD, Entra ID, MFA, Conditional Access</p></div>
+    <div><b>Endpoints</b><p>Intune, Windows 11</p></div>
+    <div><b>Servers</b><p>Windows Server, DNS, DHCP, Group Policy</p></div>
+    <div><b>Cloud and DevOps</b><p>Docker, Kubernetes, CI/CD</p></div>
+  </div>
+
+  <h2 class="sec" id="cred">Credentials.</h2>
+  <div class="cards" style="margin-top:20px">
+    <div class="box"><b>DevOps &amp; Cloud Computing</b><p style="margin:4px 0 0">Ironhack · August 2026</p></div>
+    <div class="box"><b>More to come</b><p style="margin:4px 0 0">Microsoft certifications are added here when earned.</p></div>
+  </div>
+
+  <h2 class="sec" id="about">About.</h2>
+  <div class="g" style="max-width:720px;margin-top:20px">
+    <p style="font-size:18px">I started in QA at Secufy, moved to IT support at Metabrew, then finished a DevOps and cloud bootcamp. I like knowing why something works, so I rebuild it and break it until I do.</p>
+    <div class="box stats" style="margin-top:20px">
+      <div><span class="m">Path</span><b>QA → IT support → DevOps</b></div>
+      <div><span class="m">Based in</span><b>Naila, Germany</b></div>
+      <div><span class="m">Looking for</span><b>Hybrid, junior cloud</b></div>
+    </div>
+  </div>
+
+  <div class="box" id="contact" style="margin-top:80px;padding:32px">
+    <div class="row" style="gap:32px">
+      <div class="g" style="flex-basis:360px">
+        <h2 style="font-size:40px;margin-bottom:12px">Hiring?<br /><span class="hl">Let's talk.</span></h2>
+        <p>Tell me which role is closest and I'll send the lab that matches it.</p>
+        <div style="margin-top:16px"><a class="btn y" href={`mailto:${email}`}>Email me</a></div>
+      </div>
+      <div class="g" style="flex-basis:300px">
+        <div class="tr"><span class="m">Email</span><span>{email}</span></div>
+        <div class="tr"><span class="m">GitHub</span><span><a href="https://github.com/nhcp">github.com/nhcp</a></span></div>
+      </div>
+    </div>
+  </div>
 </BaseLayout>
-
-<style>
-  .terminal-hero {
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--bg-surface);
-    overflow: hidden;
-    margin-bottom: 3.5rem;
-  }
-  .terminal-bar {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.7rem 1rem;
-    background: var(--bg-surface-hover);
-    border-bottom: 1px solid var(--border);
-  }
-  .dot {
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
-  }
-  .dot.red { background: var(--accent-red); }
-  .dot.amber { background: var(--accent-amber); }
-  .dot.green { background: #4ADE80; }
-  .terminal-title {
-    margin-left: 0.75rem;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--text-muted);
-  }
-  .terminal-body {
-    padding: 2.5rem 2rem 3rem;
-  }
-  .line {
-    font-family: var(--font-mono);
-    color: var(--text-muted);
-    margin: 0 0 0.5rem;
-    font-size: 0.9rem;
-  }
-  .prompt {
-    color: var(--accent-teal);
-    margin-right: 0.5rem;
-  }
-  .typed-name {
-    font-size: 3rem;
-    margin: 0.25rem 0 1rem;
-    color: var(--text-primary);
-  }
-  .cursor {
-    color: var(--accent-teal);
-    animation: blink 1s step-end infinite;
-  }
-  @keyframes blink {
-    0%, 50% { opacity: 1; }
-    50.01%, 100% { opacity: 0; }
-  }
-  .comment {
-    color: var(--accent-amber);
-    opacity: 0.85;
-  }
-  .cta-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 2rem;
-  }
-  .cmd-btn {
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-    text-decoration: none;
-    padding: 0.6rem 1.1rem;
-    border-radius: var(--radius);
-    border: 1px solid var(--border);
-    color: var(--text-primary);
-    background: var(--bg-surface-hover);
-    transition: border-color 0.15s ease;
-  }
-  .cmd-btn:hover {
-    border-color: var(--accent-teal);
-  }
-  .cmd-btn.primary {
-    background: var(--accent-teal);
-    color: #06201C;
-    border-color: var(--accent-teal);
-    font-weight: 600;
-  }
-  .section-title {
-    font-size: 1rem;
-    font-weight: 500;
-    color: var(--text-primary);
-    margin-bottom: 1.5rem;
-  }
-  @media (max-width: 600px) {
-    .typed-name { font-size: 2.1rem; }
-    .terminal-body { padding: 2rem 1.25rem 2.5rem; }
-    .cmd-btn { flex: 1 1 100%; text-align: center; }
-    .line.comment { font-size: 0.8rem; line-height: 1.5; }
-  }
-</style>

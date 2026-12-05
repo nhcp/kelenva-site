@@ -1,104 +1,39 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getCollection, type CollectionEntry } from 'astro:content';
 
 export async function getStaticPaths() {
-  const projects = await getCollection('projects');
-  return projects.map((project) => ({
-    params: { slug: project.slug },
-    props: { project },
-  }));
+  const projects = await getCollection('projects', ({ data }) => !data.draft);
+  return projects.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }));
 }
 
-interface Props {
-  project: CollectionEntry<'projects'>;
-}
-const { project } = Astro.props;
-const { Content } = await project.render();
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+const d = entry.data;
 ---
-<BaseLayout title={`${project.data.title} — Nazmul`}>
-  <article>
-    <div class="detail-head">
-      <span class="status-dot"></span>
-      <h1>{project.data.title}</h1>
+<BaseLayout title={`${d.title} · Nazmul Haque`} description={d.summary}>
+  <div class="m crumbs"><a href="/">Home</a> / <a href="/projects/">Work</a> / {d.title}</div>
+  <div class="head">
+    <div>
+      {d.status === 'in-progress' && <span class="st">In progress</span>}
+      {d.tags.map((t) => <span class="tag">{t}</span>)}
     </div>
-    <p class="summary">{project.data.summary}</p>
-
-    <div class="meta">
-      <div class="stack">
-        {project.data.stack.map((s) => <span class="docker-tag">{s.toLowerCase().replace(/\s+/g, '-')}</span>)}
+    <h1 class="page-title" style="font-size:48px;margin-top:18px">{d.title}</h1>
+    <p class="lead" style="font-size:19px">{d.summary}</p>
+  </div>
+  <div class="box stats">
+    {d.environment && <div><span class="m">Environment</span>{d.environment}</div>}
+    <div><span class="m">Stack</span>{d.stack.join(', ')}</div>
+    <div><span class="m">Year</span>{d.date.getFullYear()}</div>
+    {(d.repoUrl || d.demoUrl) && (
+      <div>
+        <span class="m">Links</span>
+        {d.repoUrl && <a href={d.repoUrl}>Source</a>}
+        {d.repoUrl && d.demoUrl && ' · '}
+        {d.demoUrl && <a href={d.demoUrl}>Live demo</a>}
       </div>
-      <div class="links">
-        {project.data.repoUrl && <a href={project.data.repoUrl}>repository →</a>}
-        {project.data.demoUrl && <a href={project.data.demoUrl}>live demo →</a>}
-      </div>
-    </div>
-
-    <div class="content">
-      <Content />
-    </div>
-  </article>
+    )}
+  </div>
+  <div class="prose"><Content /></div>
+  <div class="box row" style="margin:48px 0 64px;justify-content:space-between"><b>More work</b><a href="/projects/">All projects →</a></div>
 </BaseLayout>
-
-<style>
-  .detail-head {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-  }
-  .status-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: #4ADE80;
-    flex-shrink: 0;
-  }
-  h1 {
-    font-size: 1.9rem;
-    margin: 0;
-  }
-  .summary {
-    color: var(--text-muted);
-    font-size: 1.05rem;
-    margin: 0.75rem 0 1.5rem;
-  }
-  .meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 2.5rem;
-    flex-wrap: wrap;
-    gap: 1rem;
-    padding-bottom: 1.5rem;
-    border-bottom: 1px solid var(--border);
-  }
-  .stack {
-    display: flex;
-    gap: 0.4rem;
-    flex-wrap: wrap;
-  }
-  .docker-tag {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    color: var(--accent-teal);
-    background: rgba(94, 234, 212, 0.1);
-    border: 1px solid rgba(94, 234, 212, 0.25);
-    padding: 0.2rem 0.55rem;
-    border-radius: 999px;
-  }
-  .links a {
-    margin-left: 1.25rem;
-    text-decoration: none;
-    color: var(--accent-amber);
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-  }
-  .links a:first-child {
-    margin-left: 0;
-  }
-  .content {
-    line-height: 1.75;
-    color: var(--text-primary);
-    max-width: 65ch;
-  }
-</style>
