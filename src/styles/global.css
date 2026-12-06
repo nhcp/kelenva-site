@@ -66,3 +66,10 @@ b{color:#ECEEF0}
 .prose pre code{padding:0;background:none}
 .foot{padding:36px 0 44px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
 @media(max-width:700px){.w{padding:0 18px}.hero h1{font-size:40px}.sec{font-size:30px;margin-top:64px}.page-title{font-size:40px}.stats>div+div{border-left:0;border-top:1px solid #2c3136}}
+.hero h1{font-size:54px}
+.proof{display:block;padding:14px 0;border-bottom:1px solid #2c3136;color:inherit}
+.proof:last-child{border-bottom:0}
+.proof:hover{text-decoration:none}
+.proof:hover b{color:#FFD800}
+.proof p{margin:4px 0 0;font-size:14px}
+@media(max-width:700px){.hero h1{font-size:36px}}

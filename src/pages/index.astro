@@ -12,7 +12,6 @@ const selected = all
   .filter((p) => p.data.status === 'complete')
   .sort((a, b) => Number(b.data.featured) - Number(a.data.featured))
   .slice(0, 4);
-const building = all.filter((p) => p.data.status === 'in-progress');
 const broke: { lab: string; symptom: string; fix: string; href: string }[] = [
   {
     lab: 'Restauranty on Kubernetes',
@@ -22,27 +21,26 @@ const broke: { lab: string; symptom: string; fix: string; href: string }[] = [
   },
 ];
 ---
-<BaseLayout title="Nazmul Haque · IT Infrastructure and Cloud">
+<BaseLayout title="Nazmul Haque · IT Infrastructure and Cloud Engineer">
   <div class="row hero">
     <div class="g">
-      <div class="m" style="margin-bottom:20px">IT infrastructure · Cloud · Germany</div>
-      <h1>Most IT portfolios list tools.<br /><span class="hl">I show the proof.</span></h1>
-      <p class="lead">I administer Microsoft identity, endpoints and servers, and I deploy to Kubernetes. Every project has my own screenshots, the scripts, and the problems I fixed.</p>
+      <div class="m" style="margin-bottom:14px">IT infrastructure &amp; cloud engineer · Naila, Germany</div>
+      <div style="margin-bottom:22px"><span class="st">Open to hybrid and junior cloud roles</span></div>
+      <h1>I build infrastructure, <span class="hl">break it on purpose,</span> and document the fix.</h1>
+      <p class="lead">Microsoft identity and endpoints on one side, Kubernetes and CI/CD on the other. I came from QA and IT support, so I care about what happens when things fail, not only when they work.</p>
       <div class="row" style="gap:12px;margin-top:26px">
         <a class="btn y" href="/projects/">See the work</a>
         <a class="btn" href="/cv.pdf">Download CV</a>
       </div>
     </div>
-    {building.length > 0 && (
-      <div class="box g" style="flex-basis:360px">
-        <div class="m">Right now</div>
-        <h3 style="font-size:22px;margin:12px 0 4px">Building and documenting</h3>
-        {building.map((p) => (
-          <div class="tr"><span><a href={`/projects/${p.slug}/`}>{p.data.title}</a></span><span><span class="st">In progress</span></span></div>
-        ))}
-        <p style="margin:12px 0 0;font-size:14px">A case study moves to Selected work when it is complete.</p>
+    <div class="box g" style="flex-basis:380px">
+      <div class="m">Proof, not promises</div>
+      <div style="margin-top:8px">
+        <a class="proof" href="/projects/restauranty/"><b>Restauranty</b><p>Deployed on AWS EKS and on my own Hetzner server, with CI/CD, monitoring, and backups with a tested restore.</p></a>
+        <a class="proof" href="/projects/kubernetty/"><b>Kubernetty</b><p>A self-hosted, highly available k3s cluster.</p></a>
+        <a class="proof" href="/projects/hybrid-identity/"><b>Hybrid Identity lab</b> <span class="st">In progress</span><p>Active Directory synced to Entra ID, with MFA and Conditional Access.</p></a>
       </div>
-    )}
+    </div>
   </div>
 
   <div class="box row" style="align-items:center;gap:12px 28px">
