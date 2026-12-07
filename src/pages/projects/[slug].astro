@@ -34,6 +34,14 @@ const d = entry.data;
       </div>
     )}
   </div>
+  {d.documents.length > 0 && (
+    <div class="box" style="margin-top:18px">
+      <div class="m">Documentation</div>
+      {d.documents.map((doc) => (
+        <div class="tr"><span>{doc.title}</span><span><a href={doc.href}>Open →</a></span></div>
+      ))}
+    </div>
+  )}
   <div class="prose"><Content /></div>
   <div class="box row" style="margin:48px 0 64px;justify-content:space-between"><b>More work</b><a href="/projects/">All projects →</a></div>
 </BaseLayout>

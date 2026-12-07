@@ -12,6 +12,16 @@ const selected = all
   .filter((p) => p.data.status === 'complete')
   .sort((a, b) => Number(b.data.featured) - Number(a.data.featured))
   .slice(0, 4);
+const building = all.filter((p) => p.data.status === 'in-progress');
+
+const roles = [
+  'IT-Systemadministrator',
+  'Junior Systemadministrator',
+  'Microsoft 365 Administrator',
+  'Hybrid Cloud Administrator',
+  'Junior Cloud Engineer',
+];
+
 const broke: { lab: string; symptom: string; fix: string; href: string }[] = [
   {
     lab: 'Restauranty on Kubernetes',
@@ -20,8 +30,38 @@ const broke: { lab: string; symptom: string; fix: string; href: string }[] = [
     href: '/projects/restauranty/',
   },
 ];
+
+const toolbox = [
+  {
+    label: 'Hands-on',
+    hands: true,
+    note: 'Used in a job or in a finished project.',
+    items: ['Active Directory and Group Policy', 'Microsoft 365 administration', 'Entra ID users and groups', 'PowerShell and Microsoft Graph', 'Linux', 'Docker and Kubernetes (EKS, AKS, k3s)', 'CI/CD with GitHub Actions', 'Terraform', 'Prometheus and Grafana'],
+  },
+  {
+    label: 'Building now',
+    hands: false,
+    note: 'In my lab right now, documented as I go.',
+    items: ['Conditional Access and MFA', 'Entra Connect hybrid sync', 'Intune and Defender baseline', 'Windows Server: DNS, DHCP, Group Policy'],
+  },
+  {
+    label: 'Learning next',
+    hands: false,
+    note: 'Planned labs. Not claimed until they are built.',
+    items: ['Veeam backup and restore', 'OPNsense firewall and VLANs', 'WireGuard VPN', 'Security monitoring'],
+  },
+];
+
+const docs: [string, string][] = [
+  ['README', 'The problem, the scope and the result'],
+  ['Architecture diagram', 'System and network layout, with an IP and VLAN plan'],
+  ['Runbook (Verfahrensanweisung)', 'Numbered steps so someone else can repeat the task'],
+  ['Test report', 'What was tested and what happened'],
+  ['Troubleshooting log', 'Symptom, cause and fix'],
+  ['Change log (Änderungsprotokoll)', 'What changed and when'],
+];
 ---
-<BaseLayout title="Nazmul Haque · IT Infrastructure and Cloud Engineer">
+<BaseLayout title="Nazmul Haque · IT Infrastructure, Microsoft 365 and Cloud">
   <div class="row hero">
     <div class="g">
       <div class="m" style="margin-bottom:14px">IT infrastructure &amp; cloud engineer · Naila, Germany</div>
@@ -38,9 +78,14 @@ const broke: { lab: string; symptom: string; fix: string; href: string }[] = [
       <div style="margin-top:8px">
         <a class="proof" href="/projects/restauranty/"><b>Restauranty</b><p>Deployed on AWS EKS and on my own Hetzner server, with CI/CD, monitoring, and backups with a tested restore.</p></a>
         <a class="proof" href="/projects/kubernetty/"><b>Kubernetty</b><p>A self-hosted, highly available k3s cluster.</p></a>
-        <a class="proof" href="/projects/hybrid-identity/"><b>Hybrid Identity lab</b> <span class="st">In progress</span><p>Active Directory synced to Entra ID, with MFA and Conditional Access.</p></a>
+        <a class="proof" href="/projects/identity-access/"><b>Identity and Access lab</b> <span class="st">In progress</span><p>Users, groups and automation in Microsoft Entra ID, with MFA and Conditional Access next.</p></a>
       </div>
     </div>
+  </div>
+
+  <div class="box row" style="align-items:center;gap:12px 24px;margin-bottom:20px">
+    <span class="m"><b>Looking for</b></span>
+    <div style="flex:1 1 420px">{roles.map((r) => <span class="tag">{r}</span>)}</div>
   </div>
 
   <div class="box row" style="align-items:center;gap:12px 28px">
@@ -62,18 +107,41 @@ const broke: { lab: string; symptom: string; fix: string; href: string }[] = [
   )}
 
   <h2 class="sec" id="work">Selected work.</h2>
-  <p>Finished projects only. Each one is a lab or a deployment I built myself.</p>
+  <p>Finished projects only. Each one is a deployment I built and operate myself.</p>
   <div class="cards" style="margin-top:24px">
     {selected.map((p) => <ProjectCard project={p} />)}
   </div>
   <p style="margin-top:18px"><a href="/projects/">All projects →</a></p>
 
-  <h2 class="sec">What I administer.</h2>
-  <div class="cols" style="margin-top:20px">
-    <div><b>Identity</b><p>AD, Entra ID, MFA, Conditional Access</p></div>
-    <div><b>Endpoints</b><p>Intune, Windows 11</p></div>
-    <div><b>Servers</b><p>Windows Server, DNS, DHCP, Group Policy</p></div>
-    <div><b>Cloud and DevOps</b><p>Docker, Kubernetes, CI/CD</p></div>
+  {building.length > 0 && (
+    <section>
+      <h2 class="sec">Building now.</h2>
+      <p>Microsoft infrastructure case studies in progress. Each one moves to Selected work when its evidence and documentation are complete.</p>
+      <div class="cards" style="margin-top:24px">
+        {building.map((p) => <ProjectCard project={p} />)}
+      </div>
+      <p style="margin-top:18px;font-size:14px">Next in the plan: hybrid identity and Windows Server, endpoint management, backup and recovery, and a network, firewall and VPN lab.</p>
+    </section>
+  )}
+
+  <h2 class="sec">Toolbox.</h2>
+  <p>Every tool is labelled by how I have used it, so you can tell practice from plans.</p>
+  <div class="cards" style="margin-top:24px">
+    {toolbox.map((t) => (
+      <div class="box" style="flex-basis:280px">
+        <div>{t.hands ? <span class="st">{t.label}</span> : <span class="tag">{t.label}</span>}</div>
+        <p style="margin:10px 0 14px;font-size:14px">{t.note}</p>
+        <div>{t.items.map((i) => <span class="tag">{i}</span>)}</div>
+      </div>
+    ))}
+  </div>
+
+  <h2 class="sec">How I document.</h2>
+  <p>Every case study ships with the same set of documents, so a colleague could take over the system.</p>
+  <div style="margin-top:16px">
+    {docs.map(([title, note]) => (
+      <div class="tr"><span><b>{title}</b></span><span>{note}</span></div>
+    ))}
   </div>
 
   <h2 class="sec" id="cred">Credentials.</h2>
@@ -88,7 +156,7 @@ const broke: { lab: string; symptom: string; fix: string; href: string }[] = [
     <div class="box stats" style="margin-top:20px">
       <div><span class="m">Path</span><b>QA → IT support → DevOps</b></div>
       <div><span class="m">Based in</span><b>Naila, Germany</b></div>
-      <div><span class="m">Looking for</span><b>Hybrid, junior cloud</b></div>
+      <div><span class="m">Looking for</span><b>System administration, hybrid IT, junior cloud</b></div>
     </div>
   </div>
 
