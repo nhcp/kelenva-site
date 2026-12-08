@@ -17,13 +17,9 @@ A simulated company with 20 employees across 10 departments, managed in a Micros
 
 I created 20 simulated employee accounts with department, job title and German usage location. I created 10 departmental security groups in Microsoft Entra ID and assigned each employee to the right one. The whole setup was automated with Microsoft Graph PowerShell, and an audit script checks every account and membership. The last audit result was 20 PASS and 0 FAIL. I also checked the result in the Microsoft Entra and Microsoft 365 admin centers.
 
-## What comes next
+## Status
 
-Multi-factor authentication, Conditional Access policies, sign-in log analysis, least-privilege admin roles and an emergency break-glass account. These security steps are the second half of this case study.
-
-## Evidence and documentation
-
-Screenshots, data exports and the audit script are being added to the project repository. A runbook for onboarding and offboarding, a test report and a change log will be published here as each chapter is finished.
+Users, groups, the audit and the first security steps are done and documented below: the emergency admin account, disabling security defaults, the pilot MFA group and Authenticator registration. Still to come: the Conditional Access policy itself, least-privilege admin roles, sign-in log analysis, offboarding and a policy export. A runbook, test report and change log will be published as each chapter is finished.
 
 ## Evidence gallery
 
@@ -60,4 +56,4 @@ Screenshots from the live tenant, in the order the work was done. Click any imag
 *Fig. 8: The Pilot-MFA group used to test MFA before wider rollout.*
 
 [![Microsoft Authenticator registration screen](/images/projects/identity-access/13-authenticator-registration.png)](/images/projects/identity-access/13-authenticator-registration.png)
-*Fig. 13: Microsoft Authenticator registration.*
+*Fig. 9: Microsoft Authenticator registration.*
