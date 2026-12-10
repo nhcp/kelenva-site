@@ -1,0 +1,21 @@
+.st-done{background:#FFD800;color:#0E0F11}
+.cs-hl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin:36px 0 8px;padding-top:28px;border-top:1px solid rgba(255,255,255,.1)}
+.cs-k{margin:0 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#FFD800}
+.cs-hl p:last-child{margin:0;line-height:1.6}
+.cs-sec{margin-top:56px;padding-top:40px;border-top:1px solid rgba(255,255,255,.1)}
+.cs-sec h2{margin:0 0 16px;font-size:28px}
+.cs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.cs-card{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);border-radius:10px;padding:20px}
+.cs-card h3{margin:6px 0 8px;font-size:17px}
+.cs-card p{margin:0;font-size:14px;line-height:1.55;opacity:.85}
+.cs-card .cs-k{margin-top:12px}
+.cs-badge{font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:99px;border:1px solid rgba(255,255,255,.2)}
+.cs-badge.done{background:#FFD800;color:#0E0F11;border-color:#FFD800}
+a.cs-card{display:block;text-decoration:none;color:inherit;min-height:44px}
+a.cs-card:hover{border-color:#FFD800}
+.cs-arch{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:8px 0}
+.cs-node{border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:14px;text-align:center;font-weight:600}
+.cs-node span{display:block;margin-top:4px;font-size:12px;font-weight:400;opacity:.7}
+.cs-node.key{border-color:#FFD800}
+.cs-doc{margin-top:48px;padding-top:32px;border-top:1px solid rgba(255,255,255,.1)}
+@media print{header,footer,.line,.cs-noprint{display:none!important}body{background:#fff;color:#000}a{color:#000}}

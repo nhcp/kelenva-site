@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/case.css';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects', ({ data }) => !data.draft);
@@ -10,12 +11,15 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await entry.render();
 const d = entry.data;
+const docs = (await getCollection('projectdocs', ({ data }) => data.project === entry.slug))
+  .sort((a, b) => a.data.order - b.data.order);
+const hasDocs = docs.length > 0 || d.documents.length > 0 || d.repoUrl;
 ---
 <BaseLayout title={`${d.title} · Nazmul Haque`} description={d.summary}>
   <div class="m crumbs"><a href="/">Home</a> / <a href="/projects/">Work</a> / {d.title}</div>
   <div class="head">
     <div>
-      {d.status === 'in-progress' && <span class="st">In progress</span>}
+      {d.status === 'in-progress' ? <span class="st">In progress</span> : <span class="st st-done">Complete</span>}
       {d.tags.map((t) => <span class="tag">{t}</span>)}
     </div>
     <h1 class="page-title" style="font-size:48px;margin-top:18px">{d.title}</h1>
@@ -24,24 +28,66 @@ const d = entry.data;
   <div class="box stats">
     {d.environment && <div><span class="m">Environment</span>{d.environment}</div>}
     <div><span class="m">Stack</span>{d.stack.join(', ')}</div>
-    <div><span class="m">Year</span>{d.date.getFullYear()}</div>
-    {(d.repoUrl || d.demoUrl) && (
-      <div>
-        <span class="m">Links</span>
-        {d.repoUrl && <a href={d.repoUrl}>Source</a>}
-        {d.repoUrl && d.demoUrl && ' · '}
-        {d.demoUrl && <a href={d.demoUrl}>Live demo</a>}
-      </div>
-    )}
+    {d.result ? <div><span class="m">Result</span>{d.result}</div> : <div><span class="m">Year</span>{d.date.getFullYear()}</div>}
+    {d.demoUrl && <div><span class="m">Links</span><a href={d.demoUrl}>Live demo</a></div>}
   </div>
-  {d.documents.length > 0 && (
-    <div class="box" style="margin-top:18px">
-      <div class="m">Documentation</div>
-      {d.documents.map((doc) => (
-        <div class="tr"><span>{doc.title}</span><span><a href={doc.href}>Open →</a></span></div>
-      ))}
+
+  {d.highlights.length > 0 && (
+    <div class="cs-hl">
+      {d.highlights.map((h) => <div><p class="cs-k">{h.label}</p><p>{h.text}</p></div>)}
     </div>
   )}
+
   <div class="prose"><Content /></div>
+
+  {d.incidents.length > 0 && (
+    <section class="cs-sec">
+      <h2>Break and fix</h2>
+      <p style="margin:0 0 20px">Failures introduced on purpose after the build, then investigated, fixed and verified.</p>
+      <div class="cs-grid">
+        {d.incidents.map((i) => (
+          <div class="cs-card">
+            <span class={`cs-badge ${i.status === 'done' ? 'done' : ''}`}>{i.id} · {i.status === 'done' ? 'Fixed' : 'Planned'}</span>
+            <h3>{i.title}</h3>
+            <p>{i.test}</p>
+            {i.rootCause && <><p class="cs-k">Root cause</p><p>{i.rootCause}</p></>}
+            {i.foundWith && <><p class="cs-k">Found with</p><p>{i.foundWith}</p></>}
+            {i.fix && <><p class="cs-k">Fix</p><p>{i.fix}</p></>}
+          </div>
+        ))}
+      </div>
+      {docs.length > 0 && <p style="margin-top:16px"><a href={`/projects/${entry.slug}/docs/#troubleshooting`}>Full investigation in the test and troubleshooting report →</a></p>}
+    </section>
+  )}
+
+  {d.security && (
+    <section class="cs-sec">
+      <h2>Security</h2>
+      <p style="max-width:760px;margin:0">{d.security}</p>
+    </section>
+  )}
+
+  {hasDocs && (
+    <section class="cs-sec">
+      <h2>Documentation</h2>
+      <div class="cs-grid">
+        {docs.map((doc) => (
+          <a class="cs-card" href={`/projects/${entry.slug}/docs/#${doc.slug}`}>
+            <h3>{doc.data.title}</h3><p>{doc.data.summary}</p>
+          </a>
+        ))}
+        {d.documents.map((doc) => <a class="cs-card" href={doc.href}><h3>{doc.title}</h3></a>)}
+        {d.repoUrl && <a class="cs-card" href={d.repoUrl}><h3>README and scripts</h3><p>Source code on GitHub</p></a>}
+      </div>
+    </section>
+  )}
+
+  {d.lessons && (
+    <section class="cs-sec">
+      <h2>What I learned</h2>
+      <p style="max-width:760px;margin:0">{d.lessons}</p>
+    </section>
+  )}
+
   <div class="box row" style="margin:48px 0 64px;justify-content:space-between"><b>More work</b><a href="/projects/">All projects →</a></div>
 </BaseLayout>

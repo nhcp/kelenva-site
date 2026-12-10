@@ -11,13 +11,37 @@ const projects = defineCollection({
     tags: z.array(z.string()),
     stack: z.array(z.string()),
     environment: z.string().optional(),
+    result: z.string().optional(),
     repoUrl: z.string().url().optional(),
     demoUrl: z.string().url().optional(),
     coverImage: z.string().optional(),
+    highlights: z.array(z.object({ label: z.string(), text: z.string() })).default([]),
+    incidents: z.array(z.object({
+      id: z.string(),
+      title: z.string(),
+      status: z.enum(['planned', 'done']).default('planned'),
+      test: z.string(),
+      rootCause: z.string().optional(),
+      foundWith: z.string().optional(),
+      fix: z.string().optional(),
+    })).default([]),
+    security: z.string().optional(),
+    lessons: z.string().optional(),
     documents: z.array(z.object({ title: z.string(), href: z.string() })).default([]),
     date: z.date(),
     featured: z.boolean().default(false),
   }),
 });
 
-export const collections = { projects };
+const projectdocs = defineCollection({
+  type: 'content',
+  schema: z.object({
+    project: z.string(),
+    title: z.string(),
+    summary: z.string(),
+    order: z.number().default(1),
+    updated: z.date(),
+  }),
+});
+
+export const collections = { projects, projectdocs };
