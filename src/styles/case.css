@@ -43,3 +43,4 @@ a.cs-card:hover{border-color:#FFD800}
 .prose .cs-shots figcaption{font-size:13px;margin-top:8px;opacity:.8;line-height:1.4}
 .cs-doc{margin-top:48px;padding-top:32px;border-top:1px solid rgba(255,255,255,.1)}
 @media print{header,footer,.line,.cs-noprint{display:none!important}body{background:#fff;color:#000}a{color:#000}}
+.head .lead,p.lead,.cs-sec p,.prose.cs-wide>p,.prose .cs-ph summary span{max-width:none!important}
