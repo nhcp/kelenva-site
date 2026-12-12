@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectPage from '../../../components/ProjectPage.astro';
+
+export async function getStaticPaths() {
+  const de = await getCollection('projects-de', ({ data }) => !data.draft);
+  return de.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const docs = (await getCollection('projectdocs-de', ({ data }) => data.project === entry.slug))
+  .sort((a, b) => a.data.order - b.data.order);
+const urls = { en: `/projects/${entry.slug}/`, de: `/de/projects/${entry.slug}/` };
+---
+<ProjectPage entry={entry} lang="de" docs={docs} urls={urls} />

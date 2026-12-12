@@ -1,10 +1,13 @@
 ---
 import '../styles/lightbox.css';
+import { ui } from '../i18n/ui';
+const { lang = 'en' } = Astro.props;
+const t = ui[lang].lb;
 ---
-<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Screenshot viewer">
-  <button class="lb-x" type="button" aria-label="Close screenshot">×</button>
-  <button class="lb-nav lb-prev" type="button" aria-label="Previous screenshot" hidden>‹</button>
-  <button class="lb-nav lb-next" type="button" aria-label="Next screenshot" hidden>›</button>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label={t.viewer}>
+  <button class="lb-x" type="button" aria-label={t.close}>×</button>
+  <button class="lb-nav lb-prev" type="button" aria-label={t.prev} hidden>‹</button>
+  <button class="lb-nav lb-next" type="button" aria-label={t.next} hidden>›</button>
   <figure>
     <img alt="" />
     <figcaption><span class="lb-text"></span><span class="lb-count"></span></figcaption>

@@ -1,14 +1,18 @@
 ---
-const { project } = Astro.props;
+import { ui } from '../i18n/ui';
+const { project, lang = 'en', href, fallback = false } = Astro.props;
 const d = project.data;
+const t = ui[lang];
+const link = href ?? `/projects/${project.slug}/`;
 ---
-<a class="box card" href={`/projects/${project.slug}/`}>
+<a class="box card" href={link} hreflang={fallback ? 'en' : undefined}>
   {d.coverImage && <img class="cover" src={d.coverImage} alt="" loading="lazy" />}
   <div>
-    {d.status === 'in-progress' && <span class="st">In progress</span>}
-    {d.tags.slice(0, 3).map((t) => <span class="tag">{t}</span>)}
+    {d.status === 'in-progress' && <span class="st">{t.inProgress}</span>}
+    {fallback && <span class="tag">EN</span>}
+    {d.tags.slice(0, 3).map((tag) => <span class="tag">{tag}</span>)}
   </div>
   <h3>{d.title}</h3>
   <p>{d.summary}</p>
-  <span class="more">Read the case study →</span>
+  <span class="more">{t.readCase}</span>
 </a>

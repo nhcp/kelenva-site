@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ui, prefix } from '../i18n/ui';
+import '../styles/case.css';
+
+const { project, list, lang = 'en', urls, hreflang = true } = Astro.props;
+const t = ui[lang];
+const p = prefix(lang);
+const rendered = await Promise.all(list.map(async (doc) => ({ doc, Content: (await doc.render()).Content })));
+---
+<BaseLayout title={`${t.documentation} · ${project.data.title} · Nazmul Haque`} description={project.data.summary} lang={lang} urls={urls} hreflang={hreflang}>
+  <div class="m crumbs cs-noprint"><a href={`${p}/`}>{t.home}</a> / <a href={`${p}/projects/`}>{t.work}</a> / <a href={`${p}/projects/${project.slug}/`}>{project.data.title}</a> / {t.documentation}</div>
+  <h1 class="page-title" style="font-size:44px;margin-top:18px">{t.documentation}</h1>
+  <p class="lead">{project.data.title}</p>
+  <div class="cs-noprint" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px">
+    {list.map((doc) => <a class="btn" href={`#${doc.slug}`}>{doc.data.title}</a>)}
+    <button class="btn" type="button" onclick="window.print()">{t.savePdf}</button>
+  </div>
+  {rendered.map(({ doc, Content }) => (
+    <article class="cs-doc prose" id={doc.slug}>
+      <p class="m">{t.updated} {doc.data.updated.toISOString().slice(0, 10)}</p>
+      <h2>{doc.data.title}</h2>
+      <Content />
+    </article>
+  ))}
+  <div class="box row cs-noprint" style="margin:48px 0 64px;justify-content:space-between"><b>{t.backToCase}</b><a href={`${p}/projects/${project.slug}/`}>{project.data.title} →</a></div>
+</BaseLayout>

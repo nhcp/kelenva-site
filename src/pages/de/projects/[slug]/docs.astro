@@ -1,0 +1,17 @@
+---
+import { getCollection } from 'astro:content';
+import DocsPage from '../../../../components/DocsPage.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects-de', ({ data }) => !data.draft);
+  const docs = await getCollection('projectdocs-de');
+  return projects
+    .map((project) => ({ project, list: docs.filter((d) => d.data.project === project.slug).sort((a, b) => a.data.order - b.data.order) }))
+    .filter((x) => x.list.length > 0)
+    .map((x) => ({ params: { slug: x.project.slug }, props: { project: x.project, list: x.list } }));
+}
+
+const { project, list } = Astro.props;
+const urls = { en: `/projects/${project.slug}/docs/`, de: `/de/projects/${project.slug}/docs/` };
+---
+<DocsPage project={project} list={list} lang="de" urls={urls} />

@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from './ProjectCard.astro';
+import { listProjects } from '../i18n/projects';
+import { ui } from '../i18n/ui';
+
+const { lang = 'en' } = Astro.props;
+const t = ui[lang];
+const all = (await listProjects(lang)).sort((a, b) => b.entry.data.date.valueOf() - a.entry.data.date.valueOf());
+const groups = [
+  { key: 'microsoft', ...t.groups.microsoft },
+  { key: 'devops', ...t.groups.devops },
+];
+const urls = { en: '/projects/', de: '/de/projects/' };
+---
+<BaseLayout title={`${t.work} · Nazmul Haque`} lang={lang} urls={urls}>
+  <h1 class="page-title">{t.workTitle}</h1>
+  {groups.map((g) => {
+    const items = all.filter((x) => x.entry.data.category === g.key);
+    return items.length > 0 && (
+      <section>
+        <h2 class="sec" style="font-size:34px;margin-top:56px">{g.title}</h2>
+        <p>{g.note}</p>
+        <div class="cards" style="margin-top:20px">
+          {items.map((x) => <ProjectCard project={x.entry} lang={lang} href={x.href} fallback={x.fallback} />)}
+        </div>
+      </section>
+    );
+  })}
+  <div style="height:64px"></div>
+</BaseLayout>

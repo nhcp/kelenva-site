@@ -1,0 +1,4 @@
+.lang{display:flex;align-items:center;gap:2px;margin-left:4px}
+.lang a{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:36px;padding:0 8px;border-radius:6px;font-size:13px;font-weight:600;text-decoration:none;color:inherit;opacity:.7}
+.lang a:hover{opacity:1}
+.lang a[aria-current="true"]{background:#FFD800;color:#0E0F11;opacity:1}

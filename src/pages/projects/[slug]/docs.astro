@@ -1,34 +1,19 @@
 ---
 import { getCollection } from 'astro:content';
-import BaseLayout from '../../../layouts/BaseLayout.astro';
-import '../../../styles/case.css';
+import DocsPage from '../../../components/DocsPage.astro';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects', ({ data }) => !data.draft);
   const docs = await getCollection('projectdocs');
+  const docsDe = await getCollection('projectdocs-de');
+  const deDocSlugs = new Set(docsDe.map((d) => d.data.project));
   return projects
-    .map((p) => ({ p, list: docs.filter((d) => d.data.project === p.slug).sort((a, b) => a.data.order - b.data.order) }))
+    .map((project) => ({ project, list: docs.filter((d) => d.data.project === project.slug).sort((a, b) => a.data.order - b.data.order) }))
     .filter((x) => x.list.length > 0)
-    .map((x) => ({ params: { slug: x.p.slug }, props: { project: x.p, list: x.list } }));
+    .map((x) => ({ params: { slug: x.project.slug }, props: { project: x.project, list: x.list, hasDe: deDocSlugs.has(x.project.slug) } }));
 }
 
-const { project, list } = Astro.props;
-const rendered = await Promise.all(list.map(async (doc) => ({ doc, Content: (await doc.render()).Content })));
+const { project, list, hasDe } = Astro.props;
+const urls = { en: `/projects/${project.slug}/docs/`, de: hasDe ? `/de/projects/${project.slug}/docs/` : '/de/projects/' };
 ---
-<BaseLayout title={`Documentation · ${project.data.title} · Nazmul Haque`} description={`Runbook and test report for ${project.data.title}.`}>
-  <div class="m crumbs cs-noprint"><a href="/">Home</a> / <a href="/projects/">Work</a> / <a href={`/projects/${project.slug}/`}>{project.data.title}</a> / Documentation</div>
-  <h1 class="page-title" style="font-size:44px;margin-top:18px">Documentation</h1>
-  <p class="lead">{project.data.title}</p>
-  <div class="cs-noprint" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px">
-    {list.map((doc) => <a class="btn" href={`#${doc.slug}`}>{doc.data.title}</a>)}
-    <button class="btn" type="button" onclick="window.print()">Save as PDF</button>
-  </div>
-  {rendered.map(({ doc, Content }) => (
-    <article class="cs-doc prose" id={doc.slug}>
-      <p class="m">Last updated {doc.data.updated.toISOString().slice(0, 10)}</p>
-      <h2>{doc.data.title}</h2>
-      <Content />
-    </article>
-  ))}
-  <div class="box row cs-noprint" style="margin:48px 0 64px;justify-content:space-between"><b>Back to the case study</b><a href={`/projects/${project.slug}/`}>{project.data.title} →</a></div>
-</BaseLayout>
+<DocsPage project={project} list={list} lang="en" urls={urls} hreflang={hasDe} />

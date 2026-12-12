@@ -1,49 +1,65 @@
 ---
 import '../styles/global.css';
+import '../styles/i18n.css';
+import { ui, prefix } from '../i18n/ui';
+import type { Lang } from '../i18n/ui';
 
 interface Props {
   title: string;
   description?: string;
+  lang?: Lang;
+  urls?: { en: string; de: string };
+  hreflang?: boolean;
 }
 
-const {
-  title,
-  description = 'Hybrid Microsoft infrastructure and system administration (Active Directory, Entra ID, Microsoft 365, Intune, backup, networking) plus Kubernetes and CI/CD. Based in Naila, Germany.',
-} = Astro.props;
+const { title, lang = 'en', hreflang = true } = Astro.props;
+const t = ui[lang];
+const description = Astro.props.description ?? t.metaDescription;
+const urls = Astro.props.urls ?? { en: '/', de: '/de/' };
+const p = prefix(lang);
 const url = Astro.url.href;
+const abs = (path: string) => new URL(path, Astro.site ?? Astro.url).href;
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={url} />
+    {hreflang && <link rel="alternate" hreflang="en" href={abs(urls.en)} />}
+    {hreflang && <link rel="alternate" hreflang="de" href={abs(urls.de)} />}
+    {hreflang && <link rel="alternate" hreflang="x-default" href={abs(urls.en)} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Nazmul Haque" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />
+    <meta property="og:locale" content={lang === 'de' ? 'de_DE' : 'en_US'} />
     <meta name="twitter:card" content="summary" />
   </head>
   <body>
     <header class="w">
       <div class="nav">
-        <a class="logo" href="/"><span class="mark">NH</span>Nazmul Haque</a>
+        <a class="logo" href={`${p}/`}><span class="mark">NH</span>Nazmul Haque</a>
         <div class="links">
-          <a href="/projects/">Work</a>
-          <a href="/#cred">Credentials</a>
-          <a href="/#about">About</a>
-          <a class="btn" style="padding:8px 16px" href="/#contact">Contact</a>
+          <a href={`${p}/projects/`}>{t.nav.work}</a>
+          <a href={`${p}/#cred`}>{t.nav.credentials}</a>
+          <a href={`${p}/#about`}>{t.nav.about}</a>
+          <a class="btn" style="padding:8px 16px" href={`${p}/#contact`}>{t.nav.contact}</a>
+          <div class="lang" role="group" aria-label={t.switchLabel}>
+            <a href={urls.en} lang="en" hreflang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+            <a href={urls.de} lang="de" hreflang="de" aria-current={lang === 'de' ? 'true' : undefined}>DE</a>
+          </div>
         </div>
       </div>
     </header>
     <div class="line"></div>
     <main class="w"><slot /></main>
     <footer class="w">
-      <div class="foot m"><span>Nazmul Haque · Naila, Germany</span><span>IT infrastructure · Cloud</span></div>
+      <div class="foot m"><span>{t.footer[0]}</span><span>{t.footer[1]}</span></div>
     </footer>
   </body>
 </html>
