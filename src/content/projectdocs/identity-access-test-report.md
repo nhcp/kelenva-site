@@ -23,7 +23,7 @@ Failed and successful sign-ins were traced in the logs, including the Conditiona
 
 ### Offboarding test
 
-Sign-in was blocked, all sessions were revoked, and the next sign-in attempt failed (Fig. 20 to 22). Result: PASS.
+Sign-in was blocked, session revocation was requested with Microsoft Graph PowerShell, and the next sign-in attempt failed (Fig. 20 to 22). Result: PASS. Limit: apps that already hold a token can keep working until it expires, so blocking and revoking are done together.
 
 ### Export test
 
@@ -43,4 +43,4 @@ Symptom: a licensed group could not assign a licence to a member. Investigation:
 
 #### BF-03: Sessions after offboarding
 
-Blocking sign-in does not end sessions that are already open. All sessions of the blocked account were revoked with Revoke-MgUserSignInSession from Microsoft Graph PowerShell. Verification: the command returned success.
+Blocking sign-in does not end sessions that are already open. For the blocked account, session revocation was requested with Revoke-MgUserSignInSession from Microsoft Graph PowerShell. Verification: the command returned True, which means the request was accepted, and the next sign-in attempt was blocked. Apps that already hold a token can keep working until it expires.
