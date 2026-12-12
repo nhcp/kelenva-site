@@ -15,6 +15,7 @@ const projects = defineCollection({
     repoUrl: z.string().url().optional(),
     demoUrl: z.string().url().optional(),
     coverImage: z.string().optional(),
+    facts: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
     highlights: z.array(z.object({ label: z.string(), text: z.string() })).default([]),
     incidents: z.array(z.object({
       id: z.string(),
@@ -24,6 +25,7 @@ const projects = defineCollection({
       rootCause: z.string().optional(),
       foundWith: z.string().optional(),
       fix: z.string().optional(),
+      images: z.array(z.object({ src: z.string(), caption: z.string() })).default([]),
     })).default([]),
     security: z.string().optional(),
     lessons: z.string().optional(),
