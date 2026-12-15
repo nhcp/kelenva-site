@@ -73,14 +73,14 @@ security: "Two emergency admin accounts were created before any policy and are e
   <div class="cs-node">Microsoft 365 apps<span>Outlook, Teams, SharePoint</span></div>
 </div>
 
-The emergency admin accounts sit outside every policy. Accounts and groups are created and checked by Graph PowerShell scripts.
+In simple words: this lab shows how a company controls who can sign in and what each person is allowed to do, from the first working day to the last. The emergency admin accounts sit outside every policy. Accounts and groups are created and checked by Graph PowerShell scripts.
 
 ## Evidence
 
 Seven phases, in the order the work was done. Click a phase to see its screenshots, and click a screenshot to open it full size.
 
 <details class="cs-ph">
-<summary><strong>1. Users, groups and audit</strong><span>I created 20 simulated employees and 10 department groups with Graph PowerShell instead of clicking through the portal. An audit script then checked every account and membership: 20 PASS, 0 FAIL. Every later policy depends on this base being correct.</span><em>Fig. 1–5</em></summary>
+<summary><strong>1. Users, groups and audit</strong><span>I created 20 simulated employees and 10 department groups with Graph PowerShell instead of clicking through the portal. An audit script then checked every account and membership: 20 PASS, 0 FAIL. Every later policy depends on this base being correct. PowerShell is a scripting tool that does repeated admin work the same way every time.</span><em>Fig. 1–5</em></summary>
 <div class="cs-shots">
 <figure><a href="/images/projects/identity-access/01-users-list.png"><img src="/images/projects/identity-access/01-users-list.png" alt="List of simulated employee accounts" loading="lazy"></a><figcaption>Fig. 1: The employee accounts in Entra ID.</figcaption></figure>
 <figure><a href="/images/projects/identity-access/02-user-profile.png"><img src="/images/projects/identity-access/02-user-profile.png" alt="User profile with department, job title and usage location" loading="lazy"></a><figcaption>Fig. 2: One profile with its attributes.</figcaption></figure>
@@ -98,7 +98,7 @@ Seven phases, in the order the work was done. Click a phase to see its screensho
 </details>
 
 <details class="cs-ph">
-<summary><strong>3. MFA and Conditional Access</strong><span>I turned off security defaults so I could use my own policy, then built an MFA policy for a pilot group. In report-only mode it logged what it would do without blocking anyone. After I switched it on, pilot users were asked for MFA at sign-in.</span><em>Fig. 7–13</em></summary>
+<summary><strong>3. MFA and Conditional Access</strong><span>I turned off security defaults so I could use my own policy, then built an MFA policy for a pilot group. In report-only mode it logged what it would do without blocking anyone. After I switched it on, pilot users were asked for MFA at sign-in. MFA means a second proof besides the password, such as a phone app. Conditional Access is the set of rules that decides when it is required.</span><em>Fig. 7–13</em></summary>
 <div class="cs-shots">
 <figure><a href="/images/projects/identity-access/07-security-defaults-disabled.png"><img src="/images/projects/identity-access/07-security-defaults-disabled.png" alt="Security defaults disabled" loading="lazy"></a><figcaption>Fig. 7: Security defaults off, so custom policies can be used.</figcaption></figure>
 <figure><a href="/images/projects/identity-access/08-pilot-mfa-group.png"><img src="/images/projects/identity-access/08-pilot-mfa-group.png" alt="Pilot MFA group" loading="lazy"></a><figcaption>Fig. 8: The pilot group for MFA.</figcaption></figure>
@@ -111,7 +111,7 @@ Seven phases, in the order the work was done. Click a phase to see its screensho
 </details>
 
 <details class="cs-ph">
-<summary><strong>4. Least privilege</strong><span>Daily support work needs a small role, not Global Administrator. Helpdesk can reset employee passwords but cannot change Conditional Access settings. The denied screen shows the limit working as intended.</span><em>Fig. 14–16</em></summary>
+<summary><strong>4. Least privilege</strong><span>Daily support work needs a small role, not Global Administrator. Helpdesk can reset employee passwords but cannot change Conditional Access settings. The denied screen shows the limit working as intended. This is called least privilege: each person gets only the rights the job needs.</span><em>Fig. 14–16</em></summary>
 <div class="cs-shots">
 <figure><a href="/images/projects/identity-access/14-helpdesk-admin-role-assignment.png"><img src="/images/projects/identity-access/14-helpdesk-admin-role-assignment.png" alt="Helpdesk Administrator role assignment" loading="lazy"></a><figcaption>Fig. 14: Helpdesk Administrator instead of Global Administrator.</figcaption></figure>
 <figure><a href="/images/projects/identity-access/15-helpdesk-password-reset-success.png"><img src="/images/projects/identity-access/15-helpdesk-password-reset-success.png" alt="Password reset by Helpdesk" loading="lazy"></a><figcaption>Fig. 15: A password reset by Helpdesk.</figcaption></figure>

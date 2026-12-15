@@ -73,14 +73,14 @@ security: "Zwei Notfall-Administratorkonten wurden vor allen Richtlinien angeleg
   <div class="cs-node">Microsoft-365-Apps<span>Outlook, Teams, SharePoint</span></div>
 </div>
 
-Die Notfall-Administratorkonten stehen außerhalb jeder Richtlinie. Konten und Gruppen werden mit Graph-PowerShell-Skripten angelegt und geprüft.
+Einfach erklärt: Dieses Lab zeigt, wie ein Unternehmen steuert, wer sich anmelden darf und was jede Person tun darf, vom ersten bis zum letzten Arbeitstag. Die Notfall-Administratorkonten stehen außerhalb jeder Richtlinie. Konten und Gruppen werden mit Graph-PowerShell-Skripten angelegt und geprüft.
 
 ## Belege
 
 Sieben Phasen, in der Reihenfolge der Arbeit. Klicken Sie auf eine Phase, um die Screenshots zu sehen, und auf einen Screenshot, um ihn in voller Größe zu öffnen.
 
 <details class="cs-ph">
-<summary><strong>1. Benutzer, Gruppen und Audit</strong><span>Ich habe 20 simulierte Mitarbeitende und 10 Abteilungsgruppen mit Graph PowerShell angelegt, statt sie einzeln im Portal zu klicken. Ein Audit-Skript hat danach jedes Konto und jede Mitgliedschaft geprüft: 20 PASS, 0 FAIL. Alle späteren Richtlinien bauen auf dieser korrekten Basis auf.</span><em>Abb. 1–5</em></summary>
+<summary><strong>1. Benutzer, Gruppen und Audit</strong><span>Ich habe 20 simulierte Mitarbeitende und 10 Abteilungsgruppen mit Graph PowerShell angelegt, statt sie einzeln im Portal zu klicken. Ein Audit-Skript hat danach jedes Konto und jede Mitgliedschaft geprüft: 20 PASS, 0 FAIL. Alle späteren Richtlinien bauen auf dieser korrekten Basis auf. PowerShell ist ein Skriptwerkzeug, das wiederkehrende Admin-Arbeit jedes Mal gleich ausführt.</span><em>Abb. 1–5</em></summary>
 <div class="cs-shots">
 <figure><a href="/images/projects/identity-access/01-users-list.png"><img src="/images/projects/identity-access/01-users-list.png" alt="Liste der simulierten Mitarbeiterkonten" loading="lazy"></a><figcaption>Abb. 1: Die Mitarbeiterkonten in Entra ID.</figcaption></figure>
 <figure><a href="/images/projects/identity-access/02-user-profile.png"><img src="/images/projects/identity-access/02-user-profile.png" alt="Benutzerprofil mit Abteilung, Position und Nutzungsstandort" loading="lazy"></a><figcaption>Abb. 2: Ein Profil mit seinen Attributen.</figcaption></figure>
@@ -98,7 +98,7 @@ Sieben Phasen, in der Reihenfolge der Arbeit. Klicken Sie auf eine Phase, um die
 </details>
 
 <details class="cs-ph">
-<summary><strong>3. MFA und Conditional Access</strong><span>Ich habe die Sicherheitsstandards deaktiviert, um eine eigene Richtlinie nutzen zu können, und dann eine MFA-Richtlinie für eine Pilotgruppe gebaut. Im Nur-Bericht-Modus hat sie protokolliert, was sie tun würde, ohne jemanden zu blockieren. Nach dem Einschalten wurden die Pilotbenutzer bei der Anmeldung nach der MFA gefragt.</span><em>Abb. 7–13</em></summary>
+<summary><strong>3. MFA und Conditional Access</strong><span>Ich habe die Sicherheitsstandards deaktiviert, um eine eigene Richtlinie nutzen zu können, und dann eine MFA-Richtlinie für eine Pilotgruppe gebaut. Im Nur-Bericht-Modus hat sie protokolliert, was sie tun würde, ohne jemanden zu blockieren. Nach dem Einschalten wurden die Pilotbenutzer bei der Anmeldung nach der MFA gefragt. MFA bedeutet einen zweiten Nachweis zusätzlich zum Kennwort, zum Beispiel eine App auf dem Handy. Conditional Access sind die Regeln, die festlegen, wann er verlangt wird.</span><em>Abb. 7–13</em></summary>
 <div class="cs-shots">
 <figure><a href="/images/projects/identity-access/07-security-defaults-disabled.png"><img src="/images/projects/identity-access/07-security-defaults-disabled.png" alt="Deaktivierte Sicherheitsstandards" loading="lazy"></a><figcaption>Abb. 7: Sicherheitsstandards aus, damit eigene Richtlinien genutzt werden können.</figcaption></figure>
 <figure><a href="/images/projects/identity-access/08-pilot-mfa-group.png"><img src="/images/projects/identity-access/08-pilot-mfa-group.png" alt="Pilotgruppe für MFA" loading="lazy"></a><figcaption>Abb. 8: Die Pilotgruppe für MFA.</figcaption></figure>
@@ -111,7 +111,7 @@ Sieben Phasen, in der Reihenfolge der Arbeit. Klicken Sie auf eine Phase, um die
 </details>
 
 <details class="cs-ph">
-<summary><strong>4. Minimale Rechte</strong><span>Für die tägliche Supportarbeit braucht man eine kleine Rolle, nicht Globaler Administrator. Der Helpdesk kann Passwörter von Mitarbeitenden zurücksetzen, aber keine Conditional-Access-Einstellungen ändern. Der Bildschirm mit der Zugriffsverweigerung zeigt, dass diese Grenze wie gewünscht funktioniert.</span><em>Abb. 14–16</em></summary>
+<summary><strong>4. Minimale Rechte</strong><span>Für die tägliche Supportarbeit braucht man eine kleine Rolle, nicht Globaler Administrator. Der Helpdesk kann Passwörter von Mitarbeitenden zurücksetzen, aber keine Conditional-Access-Einstellungen ändern. Der Bildschirm mit der Zugriffsverweigerung zeigt, dass diese Grenze wie gewünscht funktioniert. Das nennt man das Prinzip der minimalen Rechte: Jede Person erhält nur die Rechte, die ihre Aufgabe braucht.</span><em>Abb. 14–16</em></summary>
 <div class="cs-shots">
 <figure><a href="/images/projects/identity-access/14-helpdesk-admin-role-assignment.png"><img src="/images/projects/identity-access/14-helpdesk-admin-role-assignment.png" alt="Zuweisung der Rolle Helpdesk-Administrator" loading="lazy"></a><figcaption>Abb. 14: Helpdesk-Administrator statt Globaler Administrator.</figcaption></figure>
 <figure><a href="/images/projects/identity-access/15-helpdesk-password-reset-success.png"><img src="/images/projects/identity-access/15-helpdesk-password-reset-success.png" alt="Passwort-Zurücksetzung durch den Helpdesk" loading="lazy"></a><figcaption>Abb. 15: Passwort-Zurücksetzung durch den Helpdesk.</figcaption></figure>
