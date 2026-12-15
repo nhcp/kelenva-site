@@ -72,14 +72,14 @@ security: "Password reset is logged and written back to Active Directory. Only s
   <div class="cs-node">Microsoft Entra ID<span>synced users, SSPR</span></div>
 </div>
 
-On-premises Active Directory is the source of the synced accounts. Changes made there are copied to Entra ID.
+In simple words: a company keeps its user accounts on its own Windows server, and employees also need those accounts for Microsoft cloud services. This lab connects the two, so an account is created once and used in both places. The local Active Directory is the source, and changes made there are copied to Entra ID.
 
 ## Evidence
 
 Six phases, in the order the work was done. Click a phase to see its screenshots, and click a screenshot to open it full size.
 
 <details class="cs-ph">
-<summary><strong>1. DNS and DHCP</strong><span>DNS lets machines find the domain, and DHCP hands out IP addresses automatically. Active Directory depends on working DNS.</span><em>Fig. 1–2</em></summary>
+<summary><strong>1. DNS and DHCP</strong><span>I set up DNS and DHCP on the Windows Server domain. DNS works like a phone book that lets computers find the server by name, and DHCP gives each computer its network address automatically. Without working DNS, users cannot reliably sign in to the domain.</span><em>Fig. 1–2</em></summary>
 <div class="cs-shots">
 <figure><a href="/images/projects/hybrid-windows-server/01-dns-zone.png"><img src="/images/projects/hybrid-windows-server/01-dns-zone.png" alt="DNS zone of the domain" loading="lazy"></a><figcaption>Fig. 1: DNS zone of the domain.</figcaption></figure>
 <figure><a href="/images/projects/hybrid-windows-server/02-dhcp-scope.jpg"><img src="/images/projects/hybrid-windows-server/02-dhcp-scope.jpg" alt="DHCP scope and a client lease" loading="lazy"></a><figcaption>Fig. 2: DHCP scope and a client lease.</figcaption></figure>
@@ -87,7 +87,7 @@ Six phases, in the order the work was done. Click a phase to see its screenshots
 </details>
 
 <details class="cs-ph">
-<summary><strong>2. Organisational units and UPN suffix</strong><span>Organisational units (folders in Active Directory) separate the accounts to be synced. The UPN suffix is the part after @ in the sign-in name and has to match a domain Entra ID accepts.</span><em>Fig. 3–4</em></summary>
+<summary><strong>2. Organisational units and UPN suffix</strong><span>I organised the accounts in organisational units, which are folders in Active Directory, so I could choose exactly which accounts go to the cloud. I also added a UPN suffix, the part after the @ in the sign-in name. It has to match a domain that Microsoft accepts, otherwise users get a different sign-in name in the cloud.</span><em>Fig. 3–4</em></summary>
 <div class="cs-shots">
 <figure><a href="/images/projects/hybrid-windows-server/03-ou-structure.png"><img src="/images/projects/hybrid-windows-server/03-ou-structure.png" alt="Organisational unit structure" loading="lazy"></a><figcaption>Fig. 3: Organisational unit structure.</figcaption></figure>
 <figure><a href="/images/projects/hybrid-windows-server/04-upn-suffix.png"><img src="/images/projects/hybrid-windows-server/04-upn-suffix.png" alt="UPN suffix for sign-in names" loading="lazy"></a><figcaption>Fig. 4: UPN suffix for sign-in names.</figcaption></figure>
@@ -95,7 +95,7 @@ Six phases, in the order the work was done. Click a phase to see its screenshots
 </details>
 
 <details class="cs-ph">
-<summary><strong>3. Pre-sync check and Entra Connect</strong><span>IdFix looks for attribute errors before anything is copied. Entra Connect was then set up with password hash sync and limited to the chosen organisational units.</span><em>Fig. 5–8</em></summary>
+<summary><strong>3. Pre-sync check and Entra Connect</strong><span>Before copying anything, I checked the accounts with IdFix, a Microsoft tool that finds errors such as duplicate or invalid values. I then installed Entra Connect, the service that copies accounts to the cloud. I chose password hash sync, so a protected fingerprint of the password is synced and not the password itself, and limited the sync to selected folders.</span><em>Fig. 5–8</em></summary>
 <div class="cs-shots">
 <figure><a href="/images/projects/hybrid-windows-server/05-idfix-check.png"><img src="/images/projects/hybrid-windows-server/05-idfix-check.png" alt="IdFix check before the first sync" loading="lazy"></a><figcaption>Fig. 5: IdFix check before the first sync.</figcaption></figure>
 <figure><a href="/images/projects/hybrid-windows-server/06-connect-signin.png"><img src="/images/projects/hybrid-windows-server/06-connect-signin.png" alt="Password hash sync selected" loading="lazy"></a><figcaption>Fig. 6: Password hash sync selected.</figcaption></figure>
@@ -105,7 +105,7 @@ Six phases, in the order the work was done. Click a phase to see its screenshots
 </details>
 
 <details class="cs-ph">
-<summary><strong>4. Sync verification</strong><span>I checked in Entra ID that the users arrived as synced accounts, then started a delta sync, which transfers only the changes.</span><em>Fig. 9–11</em></summary>
+<summary><strong>4. Sync verification</strong><span>A finished setup wizard does not prove that the sync works, so I checked the result. In Entra ID the users appear as synced from the local server. I then started a delta sync, which sends only the latest changes, and checked the schedule that repeats it automatically.</span><em>Fig. 9–11</em></summary>
 <div class="cs-shots">
 <figure><a href="/images/projects/hybrid-windows-server/09-entra-synced-users.png"><img src="/images/projects/hybrid-windows-server/09-entra-synced-users.png" alt="Synced users in Entra ID" loading="lazy"></a><figcaption>Fig. 9: Synced users in Entra ID.</figcaption></figure>
 <figure><a href="/images/projects/hybrid-windows-server/10-synced-user-detail.png"><img src="/images/projects/hybrid-windows-server/10-synced-user-detail.png" alt="Details of one synced user" loading="lazy"></a><figcaption>Fig. 10: Details of one synced user.</figcaption></figure>
@@ -114,7 +114,7 @@ Six phases, in the order the work was done. Click a phase to see its screenshots
 </details>
 
 <details class="cs-ph">
-<summary><strong>5. Self-service password reset</strong><span>Users reset their own password in the cloud, and password writeback returns it to Active Directory. The audit log records the reset.</span><em>Fig. 12–13</em></summary>
+<summary><strong>5. Self-service password reset</strong><span>Forgotten passwords are a common support ticket. With self-service password reset, users can reset their own password online. Password writeback copies the new password back to the local server, and the audit log records who reset it and when.</span><em>Fig. 12–13</em></summary>
 <div class="cs-shots">
 <figure><a href="/images/projects/hybrid-windows-server/12-writeback-enabled.jpg"><img src="/images/projects/hybrid-windows-server/12-writeback-enabled.jpg" alt="Password writeback enabled" loading="lazy"></a><figcaption>Fig. 12: Password writeback enabled.</figcaption></figure>
 <figure><a href="/images/projects/hybrid-windows-server/13-sspr-audit.png"><img src="/images/projects/hybrid-windows-server/13-sspr-audit.png" alt="Password reset in the audit log" loading="lazy"></a><figcaption>Fig. 13: Password reset in the audit log.</figcaption></figure>
@@ -122,7 +122,7 @@ Six phases, in the order the work was done. Click a phase to see its screenshots
 </details>
 
 <details class="cs-ph">
-<summary><strong>6. Group Policy and file access</strong><span>Group Policy applies settings centrally and gpresult shows what reached the client. File access is granted to groups, not single users.</span><em>Fig. 14–16</em></summary>
+<summary><strong>6. Group Policy and file access</strong><span>Group Policy applies settings to many computers from one central place, and the gpresult command shows which settings actually reached a computer. Access to shared folders is given to groups instead of single people. A new employee then gets the right access by joining the right group.</span><em>Fig. 14–16</em></summary>
 <div class="cs-shots">
 <figure><a href="/images/projects/hybrid-windows-server/14-gpo-settings.png"><img src="/images/projects/hybrid-windows-server/14-gpo-settings.png" alt="Group Policy settings" loading="lazy"></a><figcaption>Fig. 14: Group Policy settings.</figcaption></figure>
 <figure><a href="/images/projects/hybrid-windows-server/15-gpresult-client.png"><img src="/images/projects/hybrid-windows-server/15-gpresult-client.png" alt="gpresult on the client" loading="lazy"></a><figcaption>Fig. 15: gpresult on the client.</figcaption></figure>

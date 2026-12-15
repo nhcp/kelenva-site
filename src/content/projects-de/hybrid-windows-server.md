@@ -72,14 +72,14 @@ security: "Die Kennwortzurücksetzung wird protokolliert und ins Active Director
   <div class="cs-node">Microsoft Entra ID<span>synchronisierte Benutzer, SSPR</span></div>
 </div>
 
-Das lokale Active Directory ist die Quelle der synchronisierten Konten. Änderungen dort werden nach Entra ID übertragen.
+Einfach erklärt: Ein Unternehmen verwaltet seine Benutzerkonten auf einem eigenen Windows-Server, und die Mitarbeitenden brauchen diese Konten auch für die Cloud-Dienste von Microsoft. Dieses Lab verbindet beides, sodass ein Konto einmal angelegt und an beiden Orten genutzt wird. Die Quelle ist das lokale Active Directory, Änderungen dort werden nach Entra ID übertragen.
 
 ## Belege
 
 Sechs Phasen, in der Reihenfolge der Arbeit. Klicken Sie auf eine Phase, um die Screenshots zu sehen, und auf einen Screenshot, um ihn in voller Größe zu öffnen.
 
 <details class="cs-ph">
-<summary><strong>1. DNS und DHCP</strong><span>Über DNS finden die Rechner die Domäne, DHCP vergibt IP-Adressen automatisch. Active Directory ist auf funktionierendes DNS angewiesen.</span><em>Abb. 1–2</em></summary>
+<summary><strong>1. DNS und DHCP</strong><span>Ich habe DNS und DHCP in der Windows-Server-Domäne eingerichtet. DNS funktioniert wie ein Telefonbuch, über das Rechner den Server per Namen finden, und DHCP gibt jedem Rechner automatisch seine Netzwerkadresse. Ohne funktionierendes DNS können sich Benutzer nicht zuverlässig an der Domäne anmelden.</span><em>Abb. 1–2</em></summary>
 <div class="cs-shots">
 <figure><a href="/images/projects/hybrid-windows-server/01-dns-zone.png"><img src="/images/projects/hybrid-windows-server/01-dns-zone.png" alt="DNS-Zone der Domäne" loading="lazy"></a><figcaption>Abb. 1: DNS-Zone der Domäne.</figcaption></figure>
 <figure><a href="/images/projects/hybrid-windows-server/02-dhcp-scope.jpg"><img src="/images/projects/hybrid-windows-server/02-dhcp-scope.jpg" alt="DHCP-Bereich und eine Client-Lease" loading="lazy"></a><figcaption>Abb. 2: DHCP-Bereich und eine Client-Lease.</figcaption></figure>
@@ -87,7 +87,7 @@ Sechs Phasen, in der Reihenfolge der Arbeit. Klicken Sie auf eine Phase, um die 
 </details>
 
 <details class="cs-ph">
-<summary><strong>2. Organisationseinheiten und UPN-Suffix</strong><span>Organisationseinheiten (Ordner im Active Directory) trennen die zu synchronisierenden Konten ab. Das UPN-Suffix ist der Teil nach dem @ im Anmeldenamen und muss zu einer in Entra ID akzeptierten Domäne passen.</span><em>Abb. 3–4</em></summary>
+<summary><strong>2. Organisationseinheiten und UPN-Suffix</strong><span>Ich habe die Konten in Organisationseinheiten geordnet, also Ordnern im Active Directory, um genau festzulegen, welche Konten in die Cloud gehen. Außerdem habe ich ein UPN-Suffix ergänzt, den Teil nach dem @ im Anmeldenamen. Es muss zu einer von Microsoft akzeptierten Domäne passen, sonst erhalten Benutzer in der Cloud einen anderen Anmeldenamen.</span><em>Abb. 3–4</em></summary>
 <div class="cs-shots">
 <figure><a href="/images/projects/hybrid-windows-server/03-ou-structure.png"><img src="/images/projects/hybrid-windows-server/03-ou-structure.png" alt="Struktur der Organisationseinheiten" loading="lazy"></a><figcaption>Abb. 3: Struktur der Organisationseinheiten.</figcaption></figure>
 <figure><a href="/images/projects/hybrid-windows-server/04-upn-suffix.png"><img src="/images/projects/hybrid-windows-server/04-upn-suffix.png" alt="UPN-Suffix für Anmeldenamen" loading="lazy"></a><figcaption>Abb. 4: UPN-Suffix für Anmeldenamen.</figcaption></figure>
@@ -95,7 +95,7 @@ Sechs Phasen, in der Reihenfolge der Arbeit. Klicken Sie auf eine Phase, um die 
 </details>
 
 <details class="cs-ph">
-<summary><strong>3. Vorprüfung und Entra Connect</strong><span>IdFix sucht vor der Übertragung nach Attributfehlern. Danach wurde Entra Connect mit Kennwort-Hashsynchronisierung eingerichtet und auf die gewählten Organisationseinheiten begrenzt.</span><em>Abb. 5–8</em></summary>
+<summary><strong>3. Vorprüfung und Entra Connect</strong><span>Vor der Übertragung habe ich die Konten mit IdFix geprüft, einem Microsoft-Werkzeug, das Fehler wie doppelte oder ungültige Werte findet. Danach habe ich Entra Connect installiert, den Dienst, der die Konten in die Cloud kopiert. Ich habe die Kennwort-Hashsynchronisierung gewählt, bei der ein geschützter Fingerabdruck statt des Kennworts übertragen wird, und die Synchronisierung auf ausgewählte Ordner begrenzt.</span><em>Abb. 5–8</em></summary>
 <div class="cs-shots">
 <figure><a href="/images/projects/hybrid-windows-server/05-idfix-check.png"><img src="/images/projects/hybrid-windows-server/05-idfix-check.png" alt="IdFix-Prüfung vor der ersten Synchronisierung" loading="lazy"></a><figcaption>Abb. 5: IdFix-Prüfung vor der ersten Synchronisierung.</figcaption></figure>
 <figure><a href="/images/projects/hybrid-windows-server/06-connect-signin.png"><img src="/images/projects/hybrid-windows-server/06-connect-signin.png" alt="Kennwort-Hashsynchronisierung gewählt" loading="lazy"></a><figcaption>Abb. 6: Kennwort-Hashsynchronisierung gewählt.</figcaption></figure>
@@ -105,7 +105,7 @@ Sechs Phasen, in der Reihenfolge der Arbeit. Klicken Sie auf eine Phase, um die 
 </details>
 
 <details class="cs-ph">
-<summary><strong>4. Prüfung der Synchronisierung</strong><span>In Entra ID habe ich geprüft, dass die Benutzer als synchronisierte Konten angekommen sind, und dann eine Delta-Synchronisierung gestartet, die nur Änderungen überträgt.</span><em>Abb. 9–11</em></summary>
+<summary><strong>4. Prüfung der Synchronisierung</strong><span>Ein abgeschlossener Assistent beweist noch nicht, dass die Synchronisierung funktioniert, deshalb habe ich das Ergebnis geprüft. In Entra ID erscheinen die Benutzer als vom lokalen Server synchronisiert. Danach habe ich eine Delta-Synchronisierung gestartet, die nur die letzten Änderungen sendet, und den automatischen Zeitplan kontrolliert.</span><em>Abb. 9–11</em></summary>
 <div class="cs-shots">
 <figure><a href="/images/projects/hybrid-windows-server/09-entra-synced-users.png"><img src="/images/projects/hybrid-windows-server/09-entra-synced-users.png" alt="Synchronisierte Benutzer in Entra ID" loading="lazy"></a><figcaption>Abb. 9: Synchronisierte Benutzer in Entra ID.</figcaption></figure>
 <figure><a href="/images/projects/hybrid-windows-server/10-synced-user-detail.png"><img src="/images/projects/hybrid-windows-server/10-synced-user-detail.png" alt="Details eines synchronisierten Benutzers" loading="lazy"></a><figcaption>Abb. 10: Details eines synchronisierten Benutzers.</figcaption></figure>
@@ -114,7 +114,7 @@ Sechs Phasen, in der Reihenfolge der Arbeit. Klicken Sie auf eine Phase, um die 
 </details>
 
 <details class="cs-ph">
-<summary><strong>5. Self-Service-Kennwortzurücksetzung</strong><span>Benutzer setzen ihr Kennwort selbst in der Cloud zurück, das Rückschreiben überträgt es ins Active Directory. Das Überwachungsprotokoll erfasst den Vorgang.</span><em>Abb. 12–13</em></summary>
+<summary><strong>5. Self-Service-Kennwortzurücksetzung</strong><span>Vergessene Kennwörter sind ein häufiges Support-Ticket. Mit der Self-Service-Kennwortzurücksetzung können Benutzer ihr Kennwort selbst online zurücksetzen. Das Rückschreiben überträgt das neue Kennwort auf den lokalen Server, und das Überwachungsprotokoll hält fest, wer es wann zurückgesetzt hat.</span><em>Abb. 12–13</em></summary>
 <div class="cs-shots">
 <figure><a href="/images/projects/hybrid-windows-server/12-writeback-enabled.jpg"><img src="/images/projects/hybrid-windows-server/12-writeback-enabled.jpg" alt="Kennwortrückschreiben aktiviert" loading="lazy"></a><figcaption>Abb. 12: Kennwortrückschreiben aktiviert.</figcaption></figure>
 <figure><a href="/images/projects/hybrid-windows-server/13-sspr-audit.png"><img src="/images/projects/hybrid-windows-server/13-sspr-audit.png" alt="Zurücksetzung im Überwachungsprotokoll" loading="lazy"></a><figcaption>Abb. 13: Zurücksetzung im Überwachungsprotokoll.</figcaption></figure>
@@ -122,7 +122,7 @@ Sechs Phasen, in der Reihenfolge der Arbeit. Klicken Sie auf eine Phase, um die 
 </details>
 
 <details class="cs-ph">
-<summary><strong>6. Gruppenrichtlinien und Dateizugriff</strong><span>Gruppenrichtlinien setzen Einstellungen zentral, gpresult zeigt, was am Client angekommen ist. Dateizugriff wird an Gruppen vergeben, nicht an einzelne Benutzer.</span><em>Abb. 14–16</em></summary>
+<summary><strong>6. Gruppenrichtlinien und Dateizugriff</strong><span>Gruppenrichtlinien wenden Einstellungen von einer zentralen Stelle auf viele Rechner an, und der Befehl gpresult zeigt, welche Einstellungen wirklich angekommen sind. Zugriff auf Freigaben wird an Gruppen statt an einzelne Personen vergeben. Neue Mitarbeitende erhalten so den richtigen Zugriff, indem sie in die richtige Gruppe aufgenommen werden.</span><em>Abb. 14–16</em></summary>
 <div class="cs-shots">
 <figure><a href="/images/projects/hybrid-windows-server/14-gpo-settings.png"><img src="/images/projects/hybrid-windows-server/14-gpo-settings.png" alt="Einstellungen der Gruppenrichtlinie" loading="lazy"></a><figcaption>Abb. 14: Einstellungen der Gruppenrichtlinie.</figcaption></figure>
 <figure><a href="/images/projects/hybrid-windows-server/15-gpresult-client.png"><img src="/images/projects/hybrid-windows-server/15-gpresult-client.png" alt="gpresult am Client" loading="lazy"></a><figcaption>Abb. 15: gpresult am Client.</figcaption></figure>
