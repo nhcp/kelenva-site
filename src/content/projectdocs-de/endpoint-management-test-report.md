@@ -33,6 +33,15 @@ Ergebnis: BESTANDEN (Abb. 11–12).
 
 Ergebnis: BESTANDEN (Abb. 13–15).
 
-### BF-01
+<h3 id="troubleshooting">Störfall</h3>
 
-BitLocker deaktiviert, Gerät nicht konform, Anmeldung blockiert. Verschlüsselung wiederhergestellt, Gerät konform, Zugriff geprüft.
+#### BF-01: Anmeldung auf nicht konformem Gerät blockiert
+
+Änderung: BitLocker wurde auf dem verwalteten Gerät deaktiviert.
+
+Ursache: Das Gerät erfüllte die BitLocker-Regel nicht mehr, daher verweigerte Conditional Access die Anmeldung.
+
+Untersuchung: Die Meldung bei der Anmeldung und die Compliance-Spalte in Intune.
+
+Lösung und Prüfung: Verschlüsselung wiederhergestellt; das Gerät war wieder konform und die Anmeldung funktionierte.
+

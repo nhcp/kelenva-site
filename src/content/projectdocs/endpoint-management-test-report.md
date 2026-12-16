@@ -33,6 +33,15 @@ Result: PASS (Fig. 11–12).
 
 Result: PASS (Fig. 13–15).
 
-### BF-01
+<h3 id="troubleshooting">Break and fix incident</h3>
 
-BitLocker off, device noncompliant, sign-in blocked. Encryption restored, device compliant, access verified.
+#### BF-01: Sign-in blocked on a noncompliant device
+
+Change: BitLocker was turned off on the managed device.
+
+Root cause: The device no longer met the BitLocker rule, so Conditional Access refused the sign-in.
+
+Investigation: The sign-in message and the compliance column in Intune.
+
+Fix and verification: Encryption restored; the device showed Compliant and sign-in worked again.
+
