@@ -13,6 +13,7 @@ const projectSchema = z.object({
   repoUrl: z.string().url().optional(),
   demoUrl: z.string().url().optional(),
   coverImage: z.string().optional(),
+  brief: z.object({ problem: z.string(), solution: z.string(), why: z.string() }).optional(),
   facts: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
   highlights: z.array(z.object({ label: z.string(), text: z.string() })).default([]),
   incidents: z.array(z.object({

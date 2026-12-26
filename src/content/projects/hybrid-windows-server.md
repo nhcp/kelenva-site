@@ -4,17 +4,22 @@ summary: "A Windows Server domain with DNS, DHCP and Group Policy, synchronised 
 category: "microsoft"
 status: "complete"
 draft: false
-tags: ["Project 02", "Hybrid Identity"]
+tags: ["Hybrid Identity"]
 stack: ["Windows Server", "Active Directory", "DNS", "DHCP", "Group Policy", "Entra Connect", "Hyper-V"]
 environment: "Hyper-V lab plus Microsoft 365 trial tenant"
 result: "Hybrid sync · 3 incidents fixed"
 date: 2026-12-15
 featured: false
+brief:
+  problem: "Separate local and cloud accounts mean double work and more password tickets."
+  solution: "One account, synced from the local server to Microsoft Entra ID, with self-service password reset."
+  why: "Less admin work and fewer forgotten-password calls."
+lessons: "A finished setup wizard does not prove that the sync works, so I check the result in the cloud. The sign-in name suffix has to be settled before users are synced."
 facts:
   - value: "6"
     label: "Build phases"
-  - value: "16"
-    label: "Evidence screenshots"
+  - value: "2"
+    label: "Directories connected"
   - value: "3"
     label: "Break/fix incidents solved"
 highlights:

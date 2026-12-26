@@ -4,17 +4,22 @@ summary: "Ein Windows-11-Client, der seine Sicherheitsereignisse an einen zentra
 category: "microsoft"
 status: "complete"
 draft: false
-tags: ["Projekt 06", "Endpoint Security"]
+tags: ["Endpoint Security"]
 stack: ["Windows Server", "Group Policy", "Event Forwarding", "Sysmon", "Defender", "LAPS"]
 environment: "Hyper-V-Labor: Windows Server 2025 und Windows 11"
 result: "Zentrale Protokollierung · 1 Störfall behoben"
 date: 2026-12-26
 featured: false
+brief:
+  problem: "Warnzeichen bleiben auf einzelnen PCs verborgen."
+  solution: "Der PC sendet seine Sicherheitsereignisse an einen Server."
+  why: "Ein Administrator kann sie prüfen, ohne sich an diesem PC anzumelden."
+lessons: "Namen sind wichtig: Der Computername des Servers wich vom VM-Namen ab, daher verwies die erste Richtlinie auf einen Namen, den es nicht gab. Beim Absturz würde ich als Nächstes ausstehende Updates und eine beschädigte Protokolldatei prüfen."
 facts:
   - value: "5"
     label: "Aufbauphasen"
-  - value: "17"
-    label: "Screenshots als Belege"
+  - value: "3"
+    label: "Erkennungstests"
   - value: "1"
     label: "Störfall behoben"
 highlights:
@@ -84,7 +89,7 @@ Fünf Phasen. Ein Klick auf eine Phase zeigt die Screenshots, ein Klick auf ein 
 </details>
 
 <details class="cs-ph">
-<summary><strong>4. Härtung</strong><span>Eine Richtlinie protokolliert erfolgreiche und fehlgeschlagene Anmeldungen. Windows LAPS verwaltet das Kennwort des lokalen Administrators und ändert es automatisch.</span><em>Abb. 10–12</em></summary>
+<summary><strong>4. Härtung</strong><span>Eine Gruppenrichtlinie (zentrale Windows-Einstellung) protokolliert erfolgreiche und fehlgeschlagene Anmeldungen. Windows LAPS (Local Administrator Password Solution) verwaltet das Kennwort des lokalen Administrators und ändert es automatisch.</span><em>Abb. 10–12</em></summary>
 <div class="cs-shots">
 <figure><a href="/images/projects/endpoint-security/15-audit-gpo.png"><img src="/images/projects/endpoint-security/15-audit-gpo.png" alt="Anmeldeüberwachung für Erfolg und Fehler" loading="lazy"></a><figcaption>Abb. 10: Anmeldeüberwachung für Erfolg und Fehler.</figcaption></figure>
 <figure><a href="/images/projects/endpoint-security/16-audit-proof.png"><img src="/images/projects/endpoint-security/16-audit-proof.png" alt="Die Richtlinie wirkt auf dem Client" loading="lazy"></a><figcaption>Abb. 11: Die Richtlinie wirkt auf dem Client.</figcaption></figure>
@@ -95,7 +100,7 @@ Fünf Phasen. Ein Klick auf eine Phase zeigt die Screenshots, ein Klick auf ein 
 <details class="cs-ph">
 <summary><strong>5. Erkennungstests</strong><span>Ich habe harmlose Sicherheitsereignisse ausgelöst und danach gesucht. EICAR ist eine Standard-Testdatei, die Virenscanner wie einen Virus behandeln.</span><em>Abb. 13–17</em></summary>
 <div class="cs-shots">
-<figure><a href="/images/projects/endpoint-security/p6-09-failed-logon.png"><img src="/images/projects/endpoint-security/p6-09-failed-logon.png" alt="Fehlanmeldungen auf dem Server (Ereignis 4625)" loading="lazy"></a><figcaption>Abb. 13: Fehlanmeldungen auf dem Server (Ereignis 4625).</figcaption></figure>
+<figure><a href="/images/projects/endpoint-security/p6-09-failed-logon.png"><img src="/images/projects/endpoint-security/p6-09-failed-logon.png" alt="Fehlanmeldungen auf dem Server (4625: Windows-Nummer für eine Fehlanmeldung)" loading="lazy"></a><figcaption>Abb. 13: Fehlanmeldungen auf dem Server (4625: Windows-Nummer für eine Fehlanmeldung).</figcaption></figure>
 <figure><a href="/images/projects/endpoint-security/p6-12-eicar-client.png"><img src="/images/projects/endpoint-security/p6-12-eicar-client.png" alt="Defender-Fund auf dem Client" loading="lazy"></a><figcaption>Abb. 14: Defender-Fund auf dem Client.</figcaption></figure>
 <figure><a href="/images/projects/endpoint-security/p6-12b-eicar-browser-block.png"><img src="/images/projects/endpoint-security/p6-12b-eicar-browser-block.png" alt="Defender verhindert das Öffnen der Testdatei" loading="lazy"></a><figcaption>Abb. 15: Defender verhindert das Öffnen der Testdatei.</figcaption></figure>
 <figure><a href="/images/projects/endpoint-security/p6-13-eicar-collector.png"><img src="/images/projects/endpoint-security/p6-13-eicar-collector.png" alt="Defender-Ereignisse auf dem Server (1116 und 1117)" loading="lazy"></a><figcaption>Abb. 16: Defender-Ereignisse auf dem Server (1116 und 1117).</figcaption></figure>

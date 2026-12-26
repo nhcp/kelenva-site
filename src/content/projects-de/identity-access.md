@@ -3,12 +3,17 @@ title: "Identitäts- und Zugriffsverwaltung"
 summary: "Ein simuliertes Unternehmen mit 20 Mitarbeitenden in Microsoft Entra ID: Konten, Gruppen, MFA, Rollen nach dem Prinzip der minimalen Rechte, Lizenzierung und Offboarding, automatisiert und getestet mit PowerShell."
 category: "microsoft"
 status: "complete"
-tags: ["Projekt 01", "Microsoft Entra ID"]
+tags: ["Microsoft Entra ID"]
 stack: ["Microsoft Entra ID", "Microsoft 365", "Microsoft Graph PowerShell", "Conditional Access", "MFA"]
 environment: "Microsoft-365-Business-Premium-Testtenant"
 result: "Audit 20 PASS · 3 Störfälle behoben"
 date: 2026-12-08
 featured: false
+brief:
+  problem: "Neue und ausscheidende Mitarbeitende behalten oder erhalten leicht falsche Zugriffe."
+  solution: "Gruppen, MFA, begrenzte Rollen und ein fester Offboarding-Ablauf."
+  why: "Nur die richtigen Personen erreichen die Firmendaten."
+lessons: "Der Report-only-Modus zeigte mir die Wirkung einer Richtlinie, bevor sie jemanden blockieren konnte. Eine Anmeldesperre beendet keine offenen Sitzungen, deshalb gehört der Sitzungswiderruf zum Offboarding."
 facts:
   - value: "20"
     label: "Mitarbeiterkonten"

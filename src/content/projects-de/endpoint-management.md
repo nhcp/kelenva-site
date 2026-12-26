@@ -4,17 +4,22 @@ summary: "Ein Windows-11-Gerät in Intune: verschlüsselt, aktualisiert und nur 
 category: "microsoft"
 status: "complete"
 draft: false
-tags: ["Projekt 03", "Endpoint Management"]
+tags: ["Endpoint Management"]
 stack: ["Intune", "Microsoft Entra ID", "Windows 11", "BitLocker", "Conditional Access"]
 environment: "Windows-11-VM und Microsoft-365-Business-Premium-Testversion"
 result: "Konformer Zugriff · 1 Störfall behoben"
 date: 2026-12-17
 featured: false
+brief:
+  problem: "Ein verlorenes oder schlecht konfiguriertes Notebook kann Firmendaten offenlegen."
+  solution: "Intune verwaltet das Gerät, aktiviert die Verschlüsselung und blockiert nicht konforme Geräte."
+  why: "Firmendaten sind nur von einem Gerät erreichbar, das die Regeln erfüllt."
+lessons: "Eine Compliance-Richtlinie prüft nur; die Einstellung selbst muss ein eigenes Profil setzen. Das Ergebnis prüfe ich im Portal und auf dem Gerät."
 facts:
   - value: "7"
     label: "Aufbauphasen"
-  - value: "15"
-    label: "Screenshots als Belege"
+  - value: "1"
+    label: "Verwaltetes Windows-11-Gerät"
   - value: "1"
     label: "Störfall behoben"
 highlights:
@@ -61,7 +66,7 @@ Einfach gesagt: Das Unternehmen verwaltet den Arbeitsrechner aus der Cloud. Nur 
 Sieben Phasen in der Reihenfolge der Arbeit. Ein Klick öffnet die Phase, ein weiterer den Screenshot in voller Größe.
 
 <details class="cs-ph">
-<summary><strong>1. Registrierungsbereich und Lizenzen</strong><span>Ich habe festgelegt, wer Geräte registrieren darf: nur die Pilotgruppe, nicht das ganze Unternehmen. Die beiden Mitglieder benötigen eine Lizenz mit Intune. Ein kleiner Start begrenzt die Auswirkungen falscher Einstellungen. Der Bereich legt fest, wessen Geräte Intune übernehmen darf. Zusätzlich ist eine Lizenz nötig: Ohne sie schlägt die Registrierung trotz korrektem Bereich fehl.</span><em>Abb. 1–2</em></summary>
+<summary><strong>1. Registrierungsbereich und Lizenzen</strong><span>Ich habe festgelegt, wer Geräte registrieren darf: nur die Pilotgruppe, nicht das ganze Unternehmen. Die beiden Mitglieder benötigen eine Lizenz mit Intune. Ein kleiner Start begrenzt die Auswirkungen falscher Einstellungen.</span><em>Abb. 1–2</em></summary>
 <div class="cs-shots">
 <figure><a href="/images/projects/endpoint-management/01-mdm-user-scope.png"><img src="/images/projects/endpoint-management/01-mdm-user-scope.png" alt="MDM-Benutzerbereich auf die Gruppe Intune-Pilot begrenzt" loading="lazy"></a><figcaption>Abb. 1: MDM-Benutzerbereich auf die Gruppe Intune-Pilot begrenzt.</figcaption></figure>
 <figure><a href="/images/projects/endpoint-management/02-pilot-group-license.png"><img src="/images/projects/endpoint-management/02-pilot-group-license.png" alt="Mitglieder der Pilotgruppe und ihre Business-Premium-Lizenzen" loading="lazy"></a><figcaption>Abb. 2: Mitglieder der Pilotgruppe und ihre Business-Premium-Lizenzen.</figcaption></figure>
@@ -69,7 +74,7 @@ Sieben Phasen in der Reihenfolge der Arbeit. Ein Klick öffnet die Phase, ein we
 </details>
 
 <details class="cs-ph">
-<summary><strong>2. Gerätebeitritt und Registrierung</strong><span>Eine virtuelle Windows-11-Maschine wurde in Entra ID aufgenommen, das Unternehmensverzeichnis in der Cloud. Danach erscheint sie in Intune und kann ohne physischen Zugriff verwaltet werden. Der Befehl dsregcmd /status zeigt auf dem Rechner selbst, ob der Beitritt geklappt hat. Ich habe beide Seiten geprüft, das Gerät und das Intune-Portal, weil eine Seite allein nichts beweist.</span><em>Abb. 3–4</em></summary>
+<summary><strong>2. Gerätebeitritt und Registrierung</strong><span>Eine virtuelle Windows-11-Maschine wurde in Entra ID aufgenommen, das Unternehmensverzeichnis in der Cloud. Danach erscheint sie in Intune und kann ohne physischen Zugriff verwaltet werden. Der Befehl dsregcmd /status zeigt auf dem Rechner selbst, ob der Beitritt geklappt hat.</span><em>Abb. 3–4</em></summary>
 <div class="cs-shots">
 <figure><a href="/images/projects/endpoint-management/03-dsregcmd-joined.png"><img src="/images/projects/endpoint-management/03-dsregcmd-joined.png" alt="dsregcmd /status zeigt AzureAdJoined: YES" loading="lazy"></a><figcaption>Abb. 3: dsregcmd /status zeigt AzureAdJoined: YES.</figcaption></figure>
 <figure><a href="/images/projects/endpoint-management/04-intune-device.png"><img src="/images/projects/endpoint-management/04-intune-device.png" alt="Gerät in Intune mit primärem Benutzer und Compliance-Status" loading="lazy"></a><figcaption>Abb. 4: Gerät in Intune mit primärem Benutzer und Compliance-Status.</figcaption></figure>
@@ -77,7 +82,7 @@ Sieben Phasen in der Reihenfolge der Arbeit. Ein Klick öffnet die Phase, ein we
 </details>
 
 <details class="cs-ph">
-<summary><strong>3. Compliance-Richtlinie</strong><span>Eine Compliance-Richtlinie legt fest, wann ein Gerät als sicher gilt. Hier ist BitLocker, die Laufwerksverschlüsselung von Windows, vorgeschrieben, damit Daten bei Verlust unlesbar bleiben. Die Richtlinie ändert nichts am Rechner. Sie meldet nur konform oder nicht konform, und Regeln wie Conditional Access können darauf reagieren.</span><em>Abb. 5–6</em></summary>
+<summary><strong>3. Compliance-Richtlinie</strong><span>Eine Compliance-Richtlinie legt fest, wann ein Gerät als sicher gilt. Hier ist BitLocker, die Laufwerksverschlüsselung von Windows, vorgeschrieben, damit Daten bei Verlust unlesbar bleiben. Die Richtlinie ändert nichts am Rechner.</span><em>Abb. 5–6</em></summary>
 <div class="cs-shots">
 <figure><a href="/images/projects/endpoint-management/05-compliance-settings.png"><img src="/images/projects/endpoint-management/05-compliance-settings.png" alt="BitLocker vorgeschrieben, Verstöße werden sofort markiert" loading="lazy"></a><figcaption>Abb. 5: BitLocker vorgeschrieben, Verstöße werden sofort markiert.</figcaption></figure>
 <figure><a href="/images/projects/endpoint-management/06-compliant.png"><img src="/images/projects/endpoint-management/06-compliant.png" alt="Das Gerät wird als konform gemeldet" loading="lazy"></a><figcaption>Abb. 6: Das Gerät wird als konform gemeldet.</figcaption></figure>
@@ -93,7 +98,7 @@ Sieben Phasen in der Reihenfolge der Arbeit. Ein Klick öffnet die Phase, ein we
 </details>
 
 <details class="cs-ph">
-<summary><strong>5. Windows-Sicherheitsbaseline</strong><span>Eine Sicherheitsbaseline ist ein von Microsoft empfohlenes Einstellungspaket. Ich habe sie der Pilotgruppe zugewiesen und das Ergebnis am Gerät geprüft. Ohne Baseline muss jede Einstellung einzeln gewählt werden, und manche wird leicht vergessen. Der Statusbericht zeigt, ob die Einstellungen angekommen sind oder ob es Fehler oder Konflikte gab.</span><em>Abb. 9–10</em></summary>
+<summary><strong>5. Windows-Sicherheitsbaseline</strong><span>Eine Sicherheitsbaseline ist ein von Microsoft empfohlenes Einstellungspaket. Ich habe sie der Pilotgruppe zugewiesen und das Ergebnis am Gerät geprüft. Ohne Baseline muss jede Einstellung einzeln gewählt werden, und manche wird leicht vergessen.</span><em>Abb. 9–10</em></summary>
 <div class="cs-shots">
 <figure><a href="/images/projects/endpoint-management/09-baseline-assigned.png"><img src="/images/projects/endpoint-management/09-baseline-assigned.png" alt="Windows-Sicherheitsbaseline der Pilotgruppe zugewiesen" loading="lazy"></a><figcaption>Abb. 9: Windows-Sicherheitsbaseline der Pilotgruppe zugewiesen.</figcaption></figure>
 <figure><a href="/images/projects/endpoint-management/10-baseline-status.png"><img src="/images/projects/endpoint-management/10-baseline-status.png" alt="Ein Gerät erfolgreich, keine Fehler oder Konflikte" loading="lazy"></a><figcaption>Abb. 10: Ein Gerät erfolgreich, keine Fehler oder Konflikte.</figcaption></figure>
@@ -109,7 +114,7 @@ Sieben Phasen in der Reihenfolge der Arbeit. Ein Klick öffnet die Phase, ein we
 </details>
 
 <details class="cs-ph">
-<summary><strong>7. Updates und Conditional Access</strong><span>Ein Updatering steuert, wann Windows-Updates installiert werden. Conditional Access erlaubt die Anmeldung anschließend nur von konformen Geräten. Eine Verzögerung gibt Zeit, ein fehlerhaftes Update zu bemerken. Conditional Access wirkt wie ein Türsteher: Auch mit richtigem Passwort kommt ein nicht konformes Gerät nicht hinein.</span><em>Abb. 13–15</em></summary>
+<summary><strong>7. Updates und Conditional Access</strong><span>Ein Updatering steuert, wann Windows-Updates installiert werden. Conditional Access erlaubt die Anmeldung anschließend nur von konformen Geräten. Eine Verzögerung gibt Zeit, ein fehlerhaftes Update zu bemerken.</span><em>Abb. 13–15</em></summary>
 <div class="cs-shots">
 <figure><a href="/images/projects/endpoint-management/13-update-ring.png"><img src="/images/projects/endpoint-management/13-update-ring.png" alt="Updatering-Einstellungen der Pilotgruppe" loading="lazy"></a><figcaption>Abb. 13: Updatering-Einstellungen der Pilotgruppe.</figcaption></figure>
 <figure><a href="/images/projects/endpoint-management/14-ca-policy.png"><img src="/images/projects/endpoint-management/14-ca-policy.png" alt="Richtlinie aktiv: konformes Gerät erforderlich" loading="lazy"></a><figcaption>Abb. 14: Richtlinie aktiv: konformes Gerät erforderlich.</figcaption></figure>

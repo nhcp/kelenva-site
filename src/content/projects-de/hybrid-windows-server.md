@@ -4,17 +4,22 @@ summary: "Eine Windows-Server-Domäne mit DNS, DHCP und Gruppenrichtlinien, mit 
 category: "microsoft"
 status: "complete"
 draft: false
-tags: ["Projekt 02", "Hybrid Identity"]
+tags: ["Hybrid Identity"]
 stack: ["Windows Server", "Active Directory", "DNS", "DHCP", "Group Policy", "Entra Connect", "Hyper-V"]
 environment: "Hyper-V-Lab und Microsoft-365-Testtenant"
 result: "Hybride Synchronisierung · 3 Störfälle behoben"
 date: 2026-12-15
 featured: false
+brief:
+  problem: "Getrennte lokale und Cloud-Konten bedeuten doppelte Arbeit und mehr Kennwort-Tickets."
+  solution: "Ein Konto, vom lokalen Server mit Microsoft Entra ID synchronisiert, mit Self-Service-Kennwortzurücksetzung."
+  why: "Weniger Verwaltungsaufwand und weniger Anfragen wegen vergessener Kennwörter."
+lessons: "Ein abgeschlossener Assistent beweist nicht, dass die Synchronisation funktioniert, deshalb prüfe ich das Ergebnis in der Cloud. Das Suffix des Anmeldenamens muss vor der Synchronisation feststehen."
 facts:
   - value: "6"
     label: "Aufbauphasen"
-  - value: "16"
-    label: "Screenshots als Belege"
+  - value: "2"
+    label: "Verbundene Verzeichnisse"
   - value: "3"
     label: "Störfälle behoben"
 highlights:

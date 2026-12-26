@@ -4,17 +4,22 @@ summary: "A Windows 11 client that reports its security events to a central serv
 category: "microsoft"
 status: "complete"
 draft: false
-tags: ["Project 06", "Endpoint Security"]
+tags: ["Endpoint Security"]
 stack: ["Windows Server", "Group Policy", "Event Forwarding", "Sysmon", "Defender", "LAPS"]
 environment: "Hyper-V lab: Windows Server 2025 and Windows 11"
 result: "Central logging · 1 incident fixed"
 date: 2026-12-26
 featured: false
+brief:
+  problem: "Warning signs stay hidden on individual PCs."
+  solution: "The PC sends its security events to one server."
+  why: "An administrator can check them without signing in to that PC."
+lessons: "Names matter: the server's computer name differed from its virtual machine name, so the first policy pointed to a name that did not exist. For the crash, I would next check pending updates and whether the log file was damaged."
 facts:
   - value: "5"
     label: "Build phases"
-  - value: "17"
-    label: "Evidence screenshots"
+  - value: "3"
+    label: "Detection tests"
   - value: "1"
     label: "Break/fix incident solved"
 highlights:
@@ -84,7 +89,7 @@ Five phases. Click a phase to see its screenshots, and click a screenshot to ope
 </details>
 
 <details class="cs-ph">
-<summary><strong>4. Hardening</strong><span>A policy records successful and failed logons. Windows LAPS gives the local administrator account a managed password that is changed automatically.</span><em>Fig. 10–12</em></summary>
+<summary><strong>4. Hardening</strong><span>A Group Policy (a central Windows setting) records successful and failed logons. Windows LAPS (Local Administrator Password Solution) gives the local administrator account a managed password that is changed automatically.</span><em>Fig. 10–12</em></summary>
 <div class="cs-shots">
 <figure><a href="/images/projects/endpoint-security/15-audit-gpo.png"><img src="/images/projects/endpoint-security/15-audit-gpo.png" alt="Audit Logon set to success and failure" loading="lazy"></a><figcaption>Fig. 10: Audit Logon set to success and failure.</figcaption></figure>
 <figure><a href="/images/projects/endpoint-security/16-audit-proof.png"><img src="/images/projects/endpoint-security/16-audit-proof.png" alt="The policy applied on the client" loading="lazy"></a><figcaption>Fig. 11: The policy applied on the client.</figcaption></figure>
@@ -95,7 +100,7 @@ Five phases. Click a phase to see its screenshots, and click a screenshot to ope
 <details class="cs-ph">
 <summary><strong>5. Detection tests</strong><span>I caused harmless security events and then looked for them. EICAR is a standard test file that antivirus programs treat as a virus.</span><em>Fig. 13–17</em></summary>
 <div class="cs-shots">
-<figure><a href="/images/projects/endpoint-security/p6-09-failed-logon.png"><img src="/images/projects/endpoint-security/p6-09-failed-logon.png" alt="Failed logons on the server (event 4625)" loading="lazy"></a><figcaption>Fig. 13: Failed logons on the server (event 4625).</figcaption></figure>
+<figure><a href="/images/projects/endpoint-security/p6-09-failed-logon.png"><img src="/images/projects/endpoint-security/p6-09-failed-logon.png" alt="Failed logons on the server (4625 is Windows' number for a failed logon)" loading="lazy"></a><figcaption>Fig. 13: Failed logons on the server (4625 is Windows' number for a failed logon).</figcaption></figure>
 <figure><a href="/images/projects/endpoint-security/p6-12-eicar-client.png"><img src="/images/projects/endpoint-security/p6-12-eicar-client.png" alt="Defender detection on the client" loading="lazy"></a><figcaption>Fig. 14: Defender detection on the client.</figcaption></figure>
 <figure><a href="/images/projects/endpoint-security/p6-12b-eicar-browser-block.png"><img src="/images/projects/endpoint-security/p6-12b-eicar-browser-block.png" alt="Defender blocks opening the test file" loading="lazy"></a><figcaption>Fig. 15: Defender blocks opening the test file.</figcaption></figure>
 <figure><a href="/images/projects/endpoint-security/p6-13-eicar-collector.png"><img src="/images/projects/endpoint-security/p6-13-eicar-collector.png" alt="Defender events on the server (1116 and 1117)" loading="lazy"></a><figcaption>Fig. 16: Defender events on the server (1116 and 1117).</figcaption></figure>

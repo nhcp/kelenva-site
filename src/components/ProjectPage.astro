@@ -21,6 +21,11 @@ const hasDocs = docs.length > 0 || d.documents.length > 0 || d.repoUrl;
     <h1 class="page-title" style="font-size:48px;margin-top:18px">{d.title}</h1>
     <p class="lead" style="font-size:19px">{d.summary}</p>
   </div>
+  {d.brief && (
+    <div class="cs-hl">
+      {[[lang === 'de' ? 'Problem' : 'Problem', d.brief.problem], [lang === 'de' ? 'Meine Lösung' : 'My solution', d.brief.solution], [lang === 'de' ? 'Warum das zählt' : 'Why it matters', d.brief.why]].map(([k, v]) => <div><p class="cs-k">{k}</p><p>{v}</p></div>)}
+    </div>
+  )}
   <div class="box stats">
     {d.environment && <div><span class="m">{t.environment}</span>{d.environment}</div>}
     <div><span class="m">{t.stack}</span>{d.stack.join(', ')}</div>

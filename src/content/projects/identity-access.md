@@ -3,12 +3,17 @@ title: "Identity and Access Management"
 summary: "A simulated 20-person company in Microsoft Entra ID: accounts, groups, MFA, least-privilege roles, licensing and offboarding, automated and tested with PowerShell."
 category: "microsoft"
 status: "complete"
-tags: ["Project 01", "Microsoft Entra ID"]
+tags: ["Microsoft Entra ID"]
 stack: ["Microsoft Entra ID", "Microsoft 365", "Microsoft Graph PowerShell", "Conditional Access", "MFA"]
 environment: "Microsoft 365 Business Premium trial tenant"
 result: "Audit 20 PASS · 3 incidents fixed"
 date: 2026-12-08
 featured: false
+brief:
+  problem: "New and leaving staff can easily keep or get the wrong access."
+  solution: "Groups, MFA, limited roles and a fixed offboarding routine."
+  why: "Only the right people can reach company data."
+lessons: "Report-only mode showed me the effect of a policy before it could block anyone. Blocking sign-in does not end open sessions, so offboarding also needs session revocation."
 facts:
   - value: "20"
     label: "Employee accounts"
