@@ -71,7 +71,8 @@ const c = de
       ],
       credTitle: 'Zertifikate.',
       cred: [
-        { name: 'DevOps & Cloud Computing', note: 'Ironhack · August 2026' },
+        { name: 'DevOps & Cloud Computing', note: 'Ironhack · August 2026', url: 'https://www.credential.net/11f76692-faaf-4966-b11c-d7c9bbb535a1', link: 'Nachweis prüfen' },
+        { name: 'Deutsch B1', note: 'telc', url: 'https://results.telc.net/vb?credential=telc-9l4Y5RGXxczY', link: 'Nachweis prüfen' },
         { name: 'Weitere folgen', note: 'Microsoft-Zertifizierungen werden hier ergänzt, sobald ich sie erworben habe.' },
       ],
       aboutTitle: 'Über mich.',
@@ -126,7 +127,8 @@ const c = de
       ],
       credTitle: 'Credentials.',
       cred: [
-        { name: 'DevOps & Cloud Computing', note: 'Ironhack · August 2026' },
+        { name: 'DevOps & Cloud Computing', note: 'Ironhack · August 2026', url: 'https://www.credential.net/11f76692-faaf-4966-b11c-d7c9bbb535a1', link: 'Verify' },
+        { name: 'German B1', note: 'telc', url: 'https://results.telc.net/vb?credential=telc-9l4Y5RGXxczY', link: 'Verify' },
         { name: 'More to come', note: 'Microsoft certifications are added here when earned.' },
       ],
       aboutTitle: 'About.',
@@ -226,7 +228,7 @@ const urls = { en: '/', de: '/de/' };
 
   <h2 class="sec" id="cred">{c.credTitle}</h2>
   <div class="cards" style="margin-top:20px">
-    {c.cred.map((x) => <div class="box"><b>{x.name}</b><p style="margin:4px 0 0">{x.note}</p></div>)}
+    {c.cred.map((x) => <div class="box"><b>{x.name}</b><p style="margin:4px 0 0">{x.note}</p>{x.url && <a href={x.url} target="_blank" rel="noopener">{x.link}</a>}</div>)}
   </div>
 
   <h2 class="sec" id="about">{c.aboutTitle}</h2>
