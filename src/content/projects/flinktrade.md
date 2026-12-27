@@ -1,27 +1,37 @@
 ---
 title: "FlinkTrade"
-summary: "Personal algorithmic trading platform, self-hosted end to end with a strict validation pipeline"
-tags: ["Trading", "Python", "Docker", "VPS", "Automation"]
-stack: ["Python", "Flask", "XGBoost", "Gunicorn", "Nginx", "systemd", "SQLite", "Cloudflare"]
-demoUrl: "https://flinktrade.com"
+summary: "A personal algorithmic trading platform with a separate paper-trading staging environment and documented troubleshooting"
+status: in-progress
+tags: ["Trading", "Python", "Linux", "CI/CD", "Automation"]
+stack: ["Python", "Flask", "SQLite", "systemd", "cron", "Nginx", "Caddy", "Cloudflare", "Hetzner VPS"]
+incidents:
+  - id: "BF-01"
+    title: "Safety job blocked the main job"
+    status: done
+    test: "The hourly trading job skipped its cycle for 21 hours in a row."
+    rootCause: "A new safety watcher ran at the same minute, took the shared lock first and was still in test mode."
+    foundWith: "Job logs showing the cycle skipped because of the lock."
+    fix: "Moved the watcher to a different schedule. All 21 hourly cycles ran the next day."
+  - id: "BF-02"
+    title: "Safety watcher never went live"
+    status: done
+    test: "Positions were still closed only by the hourly job."
+    rootCause: "The watcher was deployed in dry-run mode and never switched to live."
+    foundWith: "Every log line was marked as a dry run."
+    fix: "Switched it to live, compared the schedule file and confirmed the first live log line."
+  - id: "BF-03"
+    title: "Valid API keys rejected"
+    status: done
+    test: "Several newly created exchange API keys all returned an invalid key error."
+    rootCause: "EU accounts use a different API address from the global one."
+    foundWith: "The exchange's EU documentation."
+    fix: "Pointed the client at the EU address and confirmed with read-only requests."
 date: 2026-08-10
 featured: true
 ---
 
-An algorithmic trading platform I built and operate end to end — strategy
-research, live execution, and infrastructure are all self-managed on a
-dedicated Hetzner VPS.
+FlinkTrade is my own algorithmic trading platform, used to research, test and run trading strategies on Linux servers. I wrote the code with an AI coding assistant (Claude Code) and made the design, deployment and troubleshooting decisions.
 
-The engineering side is the real focus: Flask services run under Gunicorn
-and Nginx via systemd, SQLite in WAL mode for local persistence, Cloudflare
-in front with strict SSL, and Fail2ban for basic hardening. Everything is
-deployed and monitored the same way I'd want production infrastructure run
-anywhere else.
+Testing is separated from real money: a staging environment ran in paper mode with its own database and keys. A dashboard with two-factor login shows bot results, synced read-only from the research server.
 
-The more interesting discipline is on the research side. Every strategy
-goes through walk-forward validation against realistic trading costs, with
-pass/fail thresholds pre-registered and enforced by git commit *before*
-any backtest is run — so there's no room to move the goalposts after
-seeing results. Every verdict, pass or kill, is logged permanently in an
-append-only kill log. Most strategies get killed; that's the system
-working as intended, not a failure of it.
+Strategies are tested against realistic trading costs before they are trusted. Most are rejected, and the reasons are recorded.
