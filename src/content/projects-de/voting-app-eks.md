@@ -117,16 +117,17 @@ Fünf Phasen. Ein Klick auf eine Phase zeigt die Screenshots, ein Klick auf ein 
 </details>
 
 <details class="cs-ph">
-<summary><strong>4. CI/CD-Pipeline</strong><span>Ein Push auf main baut drei Images, lädt sie zu Docker Hub hoch, wendet die Manifeste an und startet die Deployments neu.</span><em>Abb. 9–10</em></summary>
+<summary><strong>4. CI/CD-Pipeline</strong><span>Ein Push auf main baut drei Images, lädt sie zu Docker Hub hoch, wendet die Manifeste an und startet die Deployments neu.</span><em>Abb. 9–11</em></summary>
 <div class="cs-shots">
-<figure><a href="/images/projects/voting-app-eks/08-cicd-pipeline-success.png"><img src="/images/projects/voting-app-eks/08-cicd-pipeline-success.png" alt="Lauf in GitHub Actions erfolgreich" loading="lazy"></a><figcaption>Abb. 9: Lauf in GitHub Actions erfolgreich.</figcaption></figure>
-<figure><a href="/images/projects/voting-app-eks/09-pipeline-verified-in-cluster.png"><img src="/images/projects/voting-app-eks/09-pipeline-verified-in-cluster.png" alt="Neue Pod-Laufzeiten nach dem Neustart durch die Pipeline" loading="lazy"></a><figcaption>Abb. 10: Neue Pod-Laufzeiten nach dem Neustart durch die Pipeline.</figcaption></figure>
+<figure><a href="/images/projects/voting-app-eks/08a-pipeline-history.png"><img src="/images/projects/voting-app-eks/08a-pipeline-history.png" alt="Pipeline-Verlauf: zwei fehlgeschlagene Läufe, dann ein erfolgreicher" loading="lazy"></a><figcaption>Abb. 9: Pipeline-Verlauf: zwei fehlgeschlagene Läufe, dann ein erfolgreicher.</figcaption></figure>
+<figure><a href="/images/projects/voting-app-eks/08-cicd-pipeline-success.png"><img src="/images/projects/voting-app-eks/08-cicd-pipeline-success.png" alt="Lauf in GitHub Actions erfolgreich" loading="lazy"></a><figcaption>Abb. 10: Lauf in GitHub Actions erfolgreich.</figcaption></figure>
+<figure><a href="/images/projects/voting-app-eks/09-pipeline-verified-in-cluster.png"><img src="/images/projects/voting-app-eks/09-pipeline-verified-in-cluster.png" alt="Neue Pod-Laufzeiten nach dem Neustart durch die Pipeline" loading="lazy"></a><figcaption>Abb. 11: Neue Pod-Laufzeiten nach dem Neustart durch die Pipeline.</figcaption></figure>
 </div>
 </details>
 
 <details class="cs-ph">
-<summary><strong>5. HTTPS auf eigener Domain</strong><span>cert-manager forderte das Zertifikat an und wies die Domain über einen DNS-Eintrag bei Cloudflare nach.</span><em>Abb. 11</em></summary>
+<summary><strong>5. HTTPS auf eigener Domain</strong><span>cert-manager forderte das Zertifikat an und wies die Domain über einen DNS-Eintrag bei Cloudflare nach.</span><em>Abb. 12</em></summary>
 <div class="cs-shots">
-<figure><a href="/images/projects/voting-app-eks/11-https-cert-live.png"><img src="/images/projects/voting-app-eks/11-https-cert-live.png" alt="Ergebnisseite auf der eigenen Domain über HTTPS" loading="lazy"></a><figcaption>Abb. 11: Ergebnisseite auf der eigenen Domain über HTTPS.</figcaption></figure>
+<figure><a href="/images/projects/voting-app-eks/11-https-cert-live.png"><img src="/images/projects/voting-app-eks/11-https-cert-live.png" alt="Ergebnisseite auf der eigenen Domain über HTTPS" loading="lazy"></a><figcaption>Abb. 12: Ergebnisseite auf der eigenen Domain über HTTPS.</figcaption></figure>
 </div>
 </details>

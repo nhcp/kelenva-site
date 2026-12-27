@@ -117,16 +117,17 @@ Five phases. Click a phase to see its screenshots, and click a screenshot to ope
 </details>
 
 <details class="cs-ph">
-<summary><strong>4. CI/CD pipeline</strong><span>A push to main builds three images, pushes them to Docker Hub, applies the manifests and restarts the deployments.</span><em>Fig. 9–10</em></summary>
+<summary><strong>4. CI/CD pipeline</strong><span>A push to main builds three images, pushes them to Docker Hub, applies the manifests and restarts the deployments.</span><em>Fig. 9–11</em></summary>
 <div class="cs-shots">
-<figure><a href="/images/projects/voting-app-eks/08-cicd-pipeline-success.png"><img src="/images/projects/voting-app-eks/08-cicd-pipeline-success.png" alt="GitHub Actions run succeeded" loading="lazy"></a><figcaption>Fig. 9: GitHub Actions run succeeded.</figcaption></figure>
-<figure><a href="/images/projects/voting-app-eks/09-pipeline-verified-in-cluster.png"><img src="/images/projects/voting-app-eks/09-pipeline-verified-in-cluster.png" alt="New pod ages after the pipeline restart" loading="lazy"></a><figcaption>Fig. 10: New pod ages after the pipeline restart.</figcaption></figure>
+<figure><a href="/images/projects/voting-app-eks/08a-pipeline-history.png"><img src="/images/projects/voting-app-eks/08a-pipeline-history.png" alt="Pipeline history: two failed runs, then a successful one" loading="lazy"></a><figcaption>Fig. 9: Pipeline history: two failed runs, then a successful one.</figcaption></figure>
+<figure><a href="/images/projects/voting-app-eks/08-cicd-pipeline-success.png"><img src="/images/projects/voting-app-eks/08-cicd-pipeline-success.png" alt="GitHub Actions run succeeded" loading="lazy"></a><figcaption>Fig. 10: GitHub Actions run succeeded.</figcaption></figure>
+<figure><a href="/images/projects/voting-app-eks/09-pipeline-verified-in-cluster.png"><img src="/images/projects/voting-app-eks/09-pipeline-verified-in-cluster.png" alt="New pod ages after the pipeline restart" loading="lazy"></a><figcaption>Fig. 11: New pod ages after the pipeline restart.</figcaption></figure>
 </div>
 </details>
 
 <details class="cs-ph">
-<summary><strong>5. HTTPS on a real domain</strong><span>cert-manager requested the certificate and proved domain ownership through a Cloudflare DNS record.</span><em>Fig. 11</em></summary>
+<summary><strong>5. HTTPS on a real domain</strong><span>cert-manager requested the certificate and proved domain ownership through a Cloudflare DNS record.</span><em>Fig. 12</em></summary>
 <div class="cs-shots">
-<figure><a href="/images/projects/voting-app-eks/11-https-cert-live.png"><img src="/images/projects/voting-app-eks/11-https-cert-live.png" alt="Result page on the real domain over HTTPS" loading="lazy"></a><figcaption>Fig. 11: Result page on the real domain over HTTPS.</figcaption></figure>
+<figure><a href="/images/projects/voting-app-eks/11-https-cert-live.png"><img src="/images/projects/voting-app-eks/11-https-cert-live.png" alt="Result page on the real domain over HTTPS" loading="lazy"></a><figcaption>Fig. 12: Result page on the real domain over HTTPS.</figcaption></figure>
 </div>
 </details>
