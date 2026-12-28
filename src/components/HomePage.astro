@@ -10,32 +10,30 @@ const p = prefix(lang);
 const email = 'nhcp@live.com';
 
 const items = (await listProjects(lang)).sort((a, b) => b.entry.data.date.valueOf() - a.entry.data.date.valueOf());
-const selected = items
-  .filter((x) => x.entry.data.status === 'complete')
-  .sort((a, b) => Number(b.entry.data.featured) - Number(a.entry.data.featured))
-  .slice(0, 4);
+const selected = ['identity-access', 'hybrid-windows-server', 'endpoint-management', 'backup-recovery']
+  .map((slug) => items.find((x) => x.entry.slug === slug))
+  .filter(Boolean);
 const building = items.filter((x) => x.entry.data.status === 'in-progress');
 const link = (slug: string) => items.find((x) => x.entry.slug === slug)?.href ?? `/projects/${slug}/`;
 
 const roles = [
+  'IT-Administrator Microsoft 365',
   'IT-Systemadministrator',
-  'Junior Systemadministrator',
   'Microsoft 365 Administrator',
-  'Hybrid Cloud Administrator',
-  'Junior Cloud Engineer',
+  'Azure Administrator',
 ];
 
 const c = de
   ? {
       title: 'Nazmul Haque · IT-Infrastruktur, Microsoft 365 und Cloud',
-      eyebrow: 'IT-Infrastruktur- und Cloud-Engineer · Naila, Deutschland',
-      badge: 'Offen für Hybrid- und Junior-Cloud-Stellen',
-      lead: 'Microsoft-Identitäten und Endgeräte auf der einen Seite, Kubernetes und CI/CD auf der anderen. Ich komme aus QA und IT-Support, deshalb interessiert mich, was passiert, wenn etwas ausfällt, nicht nur, wenn es läuft.',
+      eyebrow: 'IT-Administrator · Microsoft 365 & Infrastruktur · Naila, Deutschland',
+      badge: 'Offen für Stellen als IT-Administrator',
+      lead: 'Microsoft 365, Entra ID, Intune und Windows Server, ergänzt durch DevOps- und Cloud-Kenntnisse. Ich komme aus IT-Support und Systemadministration, deshalb interessiert mich, was passiert, wenn etwas ausfällt, nicht nur, wenn es läuft.',
       seeWork: 'Arbeiten ansehen',
       cv: 'Lebenslauf herunterladen',
       proofTitle: 'Belege statt Versprechen',
       proof: [
-        { slug: 'restauranty', name: 'Restauranty', text: 'Auf AWS EKS und auf meinem eigenen Hetzner-Server bereitgestellt, mit CI/CD, Monitoring und täglichen Backups.' },
+        { slug: 'restauranty', name: 'Restauranty', text: 'Auf AWS EKS und auf meinem eigenen Hetzner-Server bereitgestellt, mit CI/CD, Monitoring und Datenbank-Backups.' },
         { slug: 'identity-access', name: 'Identity-and-Access-Lab', text: 'Benutzer, Gruppen, MFA und Conditional Access in Microsoft Entra ID, mit drei behobenen Störfällen.' },
       ],
       lookingFor: 'Ich suche',
@@ -50,7 +48,7 @@ const c = de
         { lab: 'Endpoint-Sicherheit', symptom: 'Protokolldienst abgestürzt', fix: 'Absturz in wevtsvc.dll. Protokoll ersetzt, Ereignisse kommen an', slug: 'endpoint-security' },
       ],
       selectedTitle: 'Ausgewählte Arbeiten.',
-      selectedIntro: 'Nur abgeschlossene Projekte. Jedes ist ein System, das ich selbst gebaut habe und betreibe.',
+      selectedIntro: 'Nur abgeschlossene Projekte. Jedes habe ich selbst gebaut und dokumentiert.',
       allProjects: 'Alle Projekte →',
       buildingTitle: 'In Arbeit.',
       buildingIntro: 'Fallstudien zur Microsoft-Infrastruktur, die ich gerade bearbeite. Jede wechselt zu „Ausgewählte Arbeiten“, sobald Belege und Dokumentation vollständig sind.',
@@ -58,7 +56,7 @@ const c = de
       toolboxTitle: 'Werkzeugkasten.',
       toolboxIntro: 'Jedes Werkzeug ist danach gekennzeichnet, wie ich es eingesetzt habe. So erkennen Sie den Unterschied zwischen Praxis und Plänen.',
       toolbox: [
-        { label: 'Praxiserfahrung', hands: true, note: 'In einem Job oder einem abgeschlossenen Projekt eingesetzt.', items: ['Active Directory und Gruppenrichtlinien', 'Microsoft-365-Administration', 'Entra-ID-Benutzer und -Gruppen', 'Conditional Access und MFA', 'Entra Connect Hybrid-Synchronisierung', 'Intune-Geräteverwaltung', 'Veeam-Dateisicherung und -Wiederherstellung', 'Windows Server: DNS, DHCP, Gruppenrichtlinien', 'PowerShell und Microsoft Graph', 'Linux', 'Docker und Kubernetes (EKS, AKS, k3s)', 'CI/CD mit GitHub Actions', 'Terraform', 'Prometheus und Grafana'] },
+        { label: 'Praxiserfahrung', hands: true, note: 'In einem Job oder einem abgeschlossenen Projekt eingesetzt.', items: ['Active Directory und Gruppenrichtlinien', 'Microsoft-365-Administration', 'Entra-ID-Benutzer und -Gruppen', 'Conditional Access und MFA', 'Entra Connect Hybrid-Synchronisierung', 'Intune-Geräteverwaltung', 'Veeam-Dateisicherung und -Wiederherstellung', 'Windows Server: DNS und DHCP', 'PowerShell und Microsoft Graph', 'Linux', 'Docker und Kubernetes (EKS, AKS, k3s)', 'CI/CD mit GitHub Actions', 'Terraform', 'Prometheus und Grafana'] },
         { label: 'Aktuell im Aufbau', hands: false, note: 'Aktuell in meinem Lab, dokumentiert während der Arbeit.', items: [] },
         { label: 'Als Nächstes', hands: false, note: 'Geplante Labs. Ich nenne sie erst, wenn sie gebaut sind.', items: ['OPNsense-Firewall und VLANs', 'WireGuard-VPN', 'Security-Monitoring'] },
       ],
@@ -76,22 +74,22 @@ const c = de
         { name: 'Weitere folgen', note: 'Microsoft-Zertifizierungen werden hier ergänzt, sobald ich sie erworben habe.' },
       ],
       aboutTitle: 'Über mich.',
-      about: 'Ich habe in der QA bei Secufy angefangen, bin zum IT-Support bei Metabrew gewechselt und habe dann ein DevOps- und Cloud-Bootcamp abgeschlossen. Ich will wissen, warum etwas funktioniert, deshalb baue ich es nach und bringe es zum Absturz, bis ich es verstehe.',
-      aboutStats: [['Werdegang', 'QA → IT-Support → DevOps'], ['Wohnort', 'Naila, Deutschland'], ['Ich suche', 'Systemadministration, Hybrid-IT, Junior Cloud']],
+      about: 'Ich habe bei Secufy im IT-Support und in der Systemadministration gearbeitet, danach bei MetabrewSociety in der Microsoft-365- und Infrastrukturadministration, und habe dann ein DevOps- und Cloud-Bootcamp abgeschlossen. Ich will wissen, warum etwas funktioniert, deshalb baue ich es nach und bringe es zum Absturz, bis ich es verstehe.',
+      aboutStats: [['Werdegang', 'IT-Support → Microsoft 365 & Infrastruktur'], ['Wohnort', 'Naila, Deutschland'], ['Ich suche', 'IT-Administration, Microsoft 365, Infrastruktur']],
       contactText: 'Sagen Sie mir, welche Stelle am nächsten liegt, und ich schicke Ihnen das passende Lab.',
       contactBtn: 'E-Mail schreiben',
       emailLabel: 'E-Mail',
     }
   : {
       title: 'Nazmul Haque · IT Infrastructure, Microsoft 365 and Cloud',
-      eyebrow: 'IT infrastructure & cloud engineer · Naila, Germany',
-      badge: 'Open to hybrid and junior cloud roles',
-      lead: 'Microsoft identity and endpoints on one side, Kubernetes and CI/CD on the other. I came from QA and IT support, so I care about what happens when things fail, not only when they work.',
+      eyebrow: 'IT administrator · Microsoft 365 & infrastructure · Naila, Germany',
+      badge: 'Open to IT administrator roles',
+      lead: 'Microsoft 365, Entra ID, Intune and Windows Server, backed by DevOps and cloud training. I come from IT support and system administration, so I care about what happens when things fail, not only when they work.',
       seeWork: 'See the work',
       cv: 'Download CV',
       proofTitle: 'Proof, not promises',
       proof: [
-        { slug: 'restauranty', name: 'Restauranty', text: 'Deployed on AWS EKS and on my own Hetzner server, with CI/CD, monitoring, and daily database backups.' },
+        { slug: 'restauranty', name: 'Restauranty', text: 'Deployed on AWS EKS and on my own Hetzner server, with CI/CD, monitoring, and database backups.' },
         { slug: 'identity-access', name: 'Identity and Access lab', text: 'Users, groups, MFA and Conditional Access in Microsoft Entra ID, with three break/fix incidents solved.' },
       ],
       lookingFor: 'Looking for',
@@ -106,7 +104,7 @@ const c = de
         { lab: 'Endpoint Security', symptom: 'Event Log service crashed', fix: 'Crash in wevtsvc.dll. Log replaced, events arriving again', slug: 'endpoint-security' },
       ],
       selectedTitle: 'Selected work.',
-      selectedIntro: 'Finished projects only. Each one is a deployment I built and operate myself.',
+      selectedIntro: 'Finished projects only. Each one I built and documented myself.',
       allProjects: 'All projects →',
       buildingTitle: 'Building now.',
       buildingIntro: 'Microsoft infrastructure case studies in progress. Each one moves to Selected work when its evidence and documentation are complete.',
@@ -114,7 +112,7 @@ const c = de
       toolboxTitle: 'Toolbox.',
       toolboxIntro: 'Every tool is labelled by how I have used it, so you can tell practice from plans.',
       toolbox: [
-        { label: 'Hands-on', hands: true, note: 'Used in a job or in a finished project.', items: ['Active Directory and Group Policy', 'Microsoft 365 administration', 'Entra ID users and groups', 'Conditional Access and MFA', 'Entra Connect hybrid sync', 'Intune device management', 'Veeam file backup and restore', 'Windows Server: DNS, DHCP, Group Policy', 'PowerShell and Microsoft Graph', 'Linux', 'Docker and Kubernetes (EKS, AKS, k3s)', 'CI/CD with GitHub Actions', 'Terraform', 'Prometheus and Grafana'] },
+        { label: 'Hands-on', hands: true, note: 'Used in a job or in a finished project.', items: ['Active Directory and Group Policy', 'Microsoft 365 administration', 'Entra ID users and groups', 'Conditional Access and MFA', 'Entra Connect hybrid sync', 'Intune device management', 'Veeam file backup and restore', 'Windows Server: DNS and DHCP', 'PowerShell and Microsoft Graph', 'Linux', 'Docker and Kubernetes (EKS, AKS, k3s)', 'CI/CD with GitHub Actions', 'Terraform', 'Prometheus and Grafana'] },
         { label: 'Building now', hands: false, note: 'In my lab right now, documented as I go.', items: [] },
         { label: 'Learning next', hands: false, note: 'Planned labs. Not claimed until they are built.', items: ['OPNsense firewall and VLANs', 'WireGuard VPN', 'Security monitoring'] },
       ],
@@ -132,8 +130,8 @@ const c = de
         { name: 'More to come', note: 'Microsoft certifications are added here when earned.' },
       ],
       aboutTitle: 'About.',
-      about: 'I started in QA at Secufy, moved to IT support at Metabrew, then finished a DevOps and cloud bootcamp. I like knowing why something works, so I rebuild it and break it until I do.',
-      aboutStats: [['Path', 'QA → IT support → DevOps'], ['Based in', 'Naila, Germany'], ['Looking for', 'System administration, hybrid IT, junior cloud']],
+      about: 'I worked in IT support and system administration at Secufy, then in Microsoft 365 and infrastructure administration at MetabrewSociety, and finished a DevOps and cloud bootcamp. I like knowing why something works, so I rebuild it and break it until I do.',
+      aboutStats: [['Path', 'IT support → Microsoft 365 & infrastructure'], ['Based in', 'Naila, Germany'], ['Looking for', 'IT administration, Microsoft 365, infrastructure']],
       contactText: 'Tell me which role is closest and I\'ll send the lab that matches it.',
       contactBtn: 'Email me',
       emailLabel: 'Email',
@@ -209,7 +207,7 @@ const urls = { en: '/', de: '/de/' };
   <h2 class="sec">{c.toolboxTitle}</h2>
   <p>{c.toolboxIntro}</p>
   <div class="cards" style="margin-top:24px">
-    {c.toolbox.map((t) => (
+    {c.toolbox.filter((t) => t.items.length > 0).map((t) => (
       <div class="box" style="flex-basis:280px">
         <div>{t.hands ? <span class="st">{t.label}</span> : <span class="tag">{t.label}</span>}</div>
         <p style="margin:10px 0 14px;font-size:14px">{t.note}</p>

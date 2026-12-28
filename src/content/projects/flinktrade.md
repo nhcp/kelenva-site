@@ -1,6 +1,7 @@
 ---
 title: "FlinkTrade"
 summary: "My own trading research platform: strategies tested in simulation and with a very small real account, monitored on Linux servers. Most ideas failed, and the page shows why."
+repoUrl: "https://github.com/nhcp/FlinkTrade"
 category: "devops"
 status: "complete"
 tags: ["Python", "Linux", "CI", "Monitoring"]

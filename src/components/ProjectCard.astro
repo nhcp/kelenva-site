@@ -5,7 +5,8 @@ const d = project.data;
 const t = ui[lang];
 const link = href ?? `/projects/${project.slug}/`;
 ---
-<a class="box card" href={link} hreflang={fallback ? 'en' : undefined}>
+<div style="display:flex;flex-direction:column">
+<a style="flex:1" class="box card" href={link} hreflang={fallback ? 'en' : undefined}>
   {d.coverImage && <img class="cover" src={d.coverImage} alt="" loading="lazy" />}
   <div>
     {d.status === 'in-progress' && <span class="st">{t.inProgress}</span>}
@@ -16,3 +17,5 @@ const link = href ?? `/projects/${project.slug}/`;
   <p>{d.summary}</p>
   <span class="more">{t.readCase}</span>
 </a>
+{d.repoUrl && <a class="more" style="padding:10px 4px" href={d.repoUrl}>GitHub ↗</a>}
+</div>

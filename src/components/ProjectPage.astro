@@ -30,6 +30,7 @@ const hasDocs = docs.length > 0 || d.documents.length > 0 || d.repoUrl;
     {d.environment && <div><span class="m">{t.environment}</span>{d.environment}</div>}
     <div><span class="m">{t.stack}</span>{d.stack.join(', ')}</div>
     {d.result ? <div><span class="m">{t.result}</span>{d.result}</div> : <div><span class="m">{t.year}</span>{d.date.getFullYear()}</div>}
+    {d.repoUrl && <div><span class="m">GitHub</span><a href={d.repoUrl}>{d.repoUrl.replace('https://github.com/', '')} ↗</a></div>}
     {d.demoUrl && <div><span class="m">{t.links}</span><a href={d.demoUrl}>{t.liveDemo}</a></div>}
   </div>
 

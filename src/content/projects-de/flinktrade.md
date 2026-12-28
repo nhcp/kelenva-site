@@ -1,6 +1,7 @@
 ---
 title: "FlinkTrade"
 summary: "Meine eigene Plattform zur Handelsforschung: Strategien in der Simulation und mit sehr kleinem echtem Konto getestet, überwacht auf Linux-Servern. Die meisten Ideen sind gescheitert, und die Seite zeigt warum."
+repoUrl: "https://github.com/nhcp/FlinkTrade"
 category: "devops"
 status: "complete"
 tags: ["Python", "Linux", "CI", "Überwachung"]

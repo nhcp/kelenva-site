@@ -40,7 +40,7 @@ export const ui = {
     workTitle: 'Work.',
     groups: {
       microsoft: { title: 'Microsoft infrastructure', note: 'Labs I built and documented myself, with my own evidence.' },
-      devops: { title: 'Cloud and DevOps', note: 'Systems I deployed and operate, with the pipelines and the problems I hit.' },
+      devops: { title: 'Cloud and DevOps', note: 'Systems I deployed, with the pipelines and the problems I hit.' },
     },
     switchLabel: 'Language',
   },
@@ -81,7 +81,7 @@ export const ui = {
     workTitle: 'Arbeiten.',
     groups: {
       microsoft: { title: 'Microsoft-Infrastruktur', note: 'Labs, die ich selbst gebaut und dokumentiert habe, mit eigenen Belegen.' },
-      devops: { title: 'Cloud und DevOps', note: 'Systeme, die ich bereitgestellt habe und betreibe, mit den Pipelines und den Problemen, auf die ich gestoßen bin.' },
+      devops: { title: 'Cloud und DevOps', note: 'Systeme, die ich bereitgestellt habe, mit den Pipelines und den Problemen, auf die ich gestoßen bin.' },
     },
     switchLabel: 'Sprache',
   },
