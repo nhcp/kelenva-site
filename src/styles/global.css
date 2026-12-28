@@ -80,3 +80,7 @@ b{color:#ECEEF0}
 .proofs{margin-bottom:20px}
 .proofgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 28px}
 @media(max-width:700px){.portrait{flex-basis:100%;max-width:320px;margin:0 auto}}
+
+.toolrow{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px 0}
+.toolrow>b{flex:0 0 200px}
+.toolrow>div{flex:1 1 300px}

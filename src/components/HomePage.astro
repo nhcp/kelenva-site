@@ -26,7 +26,7 @@ const roles = [
 const c = de
   ? {
       title: 'Nazmul Haque · IT-Infrastruktur, Microsoft 365 und Cloud',
-      eyebrow: 'IT-Administrator · Microsoft 365 & Infrastruktur · Naila, Deutschland',
+      eyebrow: 'IT-Administrator · Microsoft 365 & Infrastruktur · Hof, Deutschland',
       badge: 'Offen für Stellen als IT-Administrator',
       lead: 'Microsoft 365, Entra ID, Intune und Windows Server, ergänzt durch DevOps- und Cloud-Kenntnisse. Ich komme aus IT-Support und Systemadministration, deshalb interessiert mich, was passiert, wenn etwas ausfällt, nicht nur, wenn es läuft.',
       seeWork: 'Arbeiten ansehen',
@@ -75,14 +75,14 @@ const c = de
       ],
       aboutTitle: 'Über mich.',
       about: 'Ich habe bei Secufy im IT-Support und in der Systemadministration gearbeitet, danach bei MetabrewSociety in der Microsoft-365- und Infrastrukturadministration, und habe dann ein DevOps- und Cloud-Bootcamp abgeschlossen. Ich will wissen, warum etwas funktioniert, deshalb baue ich es nach und bringe es zum Absturz, bis ich es verstehe.',
-      aboutStats: [['Werdegang', 'IT-Support → Microsoft 365 & Infrastruktur'], ['Wohnort', 'Naila, Deutschland'], ['Ich suche', 'IT-Administration, Microsoft 365, Infrastruktur']],
+      aboutStats: [['Werdegang', 'IT-Support → Microsoft 365 & Infrastruktur'], ['Wohnort', 'Hof, Deutschland'], ['Ich suche', 'IT-Administration, Microsoft 365, Infrastruktur']],
       contactText: 'Sagen Sie mir, welche Stelle am nächsten liegt, und ich schicke Ihnen das passende Lab.',
       contactBtn: 'E-Mail schreiben',
       emailLabel: 'E-Mail',
     }
   : {
       title: 'Nazmul Haque · IT Infrastructure, Microsoft 365 and Cloud',
-      eyebrow: 'IT administrator · Microsoft 365 & infrastructure · Naila, Germany',
+      eyebrow: 'IT administrator · Microsoft 365 & infrastructure · Hof, Germany',
       badge: 'Open to IT administrator roles',
       lead: 'Microsoft 365, Entra ID, Intune and Windows Server, backed by DevOps and cloud training. I come from IT support and system administration, so I care about what happens when things fail, not only when they work.',
       seeWork: 'See the work',
@@ -131,13 +131,25 @@ const c = de
       ],
       aboutTitle: 'About.',
       about: 'I worked in IT support and system administration at Secufy, then in Microsoft 365 and infrastructure administration at MetabrewSociety, and finished a DevOps and cloud bootcamp. I like knowing why something works, so I rebuild it and break it until I do.',
-      aboutStats: [['Path', 'IT support → Microsoft 365 & infrastructure'], ['Based in', 'Naila, Germany'], ['Looking for', 'IT administration, Microsoft 365, infrastructure']],
+      aboutStats: [['Path', 'IT support → Microsoft 365 & infrastructure'], ['Based in', 'Hof, Germany'], ['Looking for', 'IT administration, Microsoft 365, infrastructure']],
       contactText: 'Tell me which role is closest and I\'ll send the lab that matches it.',
       contactBtn: 'Email me',
       emailLabel: 'Email',
     };
 
 const urls = { en: '/', de: '/de/' };
+const all = [
+  ['identity-access','Identity and Access', de ? 'MFA, Conditional Access, minimale Rechte' : 'MFA, Conditional Access, least privilege'],
+  ['hybrid-windows-server','Hybrid Identity', de ? 'Windows Server und Entra Connect' : 'Windows Server and Entra Connect'],
+  ['endpoint-management','Intune', de ? 'Compliance, BitLocker, Defender' : 'Device compliance, BitLocker, Defender'],
+  ['backup-recovery','Backup and Recovery', de ? 'Veeam-Sicherung und Wiederherstellung' : 'Veeam backup and restore tests'],
+  ['endpoint-security','Endpoint Security', de ? 'Sysmon und zentrale Protokollierung' : 'Sysmon and central event logging'],
+  ['restauranty','Restauranty', de ? 'Microservices auf Kubernetes' : 'Microservices app on Kubernetes'],
+  ['voting-app-eks','Voting App on EKS', de ? 'Kubernetes auf AWS mit CI/CD' : 'Kubernetes on AWS with CI/CD'],
+  ['voting-app-terraform-ansible','Terraform and Ansible', de ? 'Automatisierte AWS-Umgebung' : 'Automated AWS setup'],
+  ['3tier-eks-aks','3-Tier App', de ? 'Eine App auf AWS und Azure' : 'The same app on AWS and Azure'],
+  ['flinktrade','FlinkTrade', de ? 'Meine eigene Handelsplattform' : 'My own trading platform']
+];
 ---
 <BaseLayout title={c.title} lang={lang} urls={urls}>
   <div class="row hero">
@@ -164,7 +176,7 @@ const urls = { en: '/', de: '/de/' };
   <div class="box proofs">
     <div class="m">{c.proofTitle}</div>
     <div class="proofgrid">
-      {c.proof.map((x) => <a class="proof" href={link(x.slug)}><b>{x.name}</b><p>{x.text}</p></a>)}
+      {all.map(([slug,name,text]) => <a class="proof" href={link(slug)}><b>{name}</b><p>{text}</p></a>)}
     </div>
   </div>
 
@@ -173,12 +185,7 @@ const urls = { en: '/', de: '/de/' };
     <div style="flex:1 1 420px">{roles.map((r) => <span class="tag">{r}</span>)}</div>
   </div>
 
-  {!de && (
-    <div class="box row" style="align-items:center;gap:12px 28px">
-      <span class="m"><b>Auf Deutsch</b></span>
-      <p style="margin:0;flex:1 1 420px;font-size:15px">Ich bin IT-Administrator (Schwerpunkt Microsoft 365 und Infrastruktur) mit Erfahrung in QA und IT-Support. Hier zeige ich meine Labs mit eigenen Screenshots, Skripten und den Fehlern, die ich gelöst habe. Ich suche eine Stelle als Hybrid- oder Junior-Cloud-Engineer in Deutschland. <a href="/de/">Zur deutschen Version →</a></p>
-    </div>
-  )}
+  
 
   <section>
     <h2 class="sec" style="margin-top:72px">{c.brokeTitle}</h2>
@@ -210,15 +217,11 @@ const urls = { en: '/', de: '/de/' };
   )}
 
   <h2 class="sec">{c.toolboxTitle}</h2>
-  <p>{c.toolboxIntro}</p>
-  <div class="cards" style="margin-top:24px">
-    {c.toolbox.filter((t) => t.items.length > 0).map((t) => (
-      <div class="box" style="flex-basis:280px">
-        <div>{t.hands ? <span class="st">{t.label}</span> : <span class="tag">{t.label}</span>}</div>
-        <p style="margin:10px 0 14px;font-size:14px">{t.note}</p>
-        <div>{t.items.map((i) => <span class="tag">{i}</span>)}</div>
-      </div>
-    ))}
+  <div class="box" style="margin-top:24px">
+    {[[de ? 'Microsoft & Identität' : 'Microsoft and identity', ['Microsoft 365','Entra ID','Active Directory','Group Policy','Conditional Access','MFA','Entra Connect','Intune']],
+      [de ? 'Server & Sicherheit' : 'Servers and security', ['Windows Server','Linux','DNS','DHCP','Veeam','Sysmon','Event Forwarding','PowerShell','Microsoft Graph']],
+      ['Cloud & DevOps', ['AWS','Azure','Docker','Kubernetes','Terraform','Ansible','GitHub Actions','Prometheus','Grafana']]
+    ].map(([label, list]) => <div class="toolrow"><b>{label}</b><div>{(list as string[]).map((i) => <span class="tag">{i}</span>)}</div></div>)}
   </div>
 
   <h2 class="sec">{c.docTitle}</h2>
@@ -235,11 +238,10 @@ const urls = { en: '/', de: '/de/' };
   </div>
 
   <h2 class="sec" id="about">{c.aboutTitle}</h2>
-  <div class="g" style="max-width:720px;margin-top:20px">
-    <p style="font-size:18px">{c.about}</p>
-    <div class="box stats" style="margin-top:20px">
-      {c.aboutStats.map(([label, value]) => <div><span class="m">{label}</span><b>{value}</b></div>)}
-    </div>
+  <div class="box" style="margin-top:20px">
+    <p style="font-size:18px">{de ? 'Ich bin IT-Administrator aus Hof mit Schwerpunkt Microsoft 365 und Infrastruktur. Ich löse Probleme gründlich und dokumentiere sie so, dass das Team damit weiterarbeiten kann.' : 'I am an IT administrator based in Hof, focused on Microsoft 365 and infrastructure. I troubleshoot to the root cause and document it so a team can reuse it.'}</p>
+    <div class="tr"><span><b>MetabrewSociety</b><br />01/2025 – 03/2026</span><span><b>Microsoft 365 &amp; IT Infrastructure Administrator</b><br />{de ? 'Active Directory und Gruppenrichtlinien, Microsoft 365, Tickets in Jira und ServiceNow, Netzwerk- und VPN-Support.' : 'Active Directory and Group Policy, Microsoft 365, tickets in Jira and ServiceNow, network and VPN support.'}</span></div>
+    <div class="tr"><span><b>Secufy</b><br />02/2022 – 05/2024</span><span><b>IT Support &amp; System Administrator</b><br />{de ? 'IT-Support und Administration von Windows, Linux, Servern und Netzwerk, dazu Tests von IoT-Geräten.' : 'IT support and administration of Windows, Linux, servers and network, plus testing of IoT devices.'}</span></div>
   </div>
 
   <div class="box" id="contact" style="margin-top:80px;padding:32px">
@@ -250,7 +252,7 @@ const urls = { en: '/', de: '/de/' };
         ) : (
           <h2 style="font-size:40px;margin-bottom:12px">Hiring?<br /><span class="hl">Let's talk.</span></h2>
         )}
-        <p>{c.contactText}</p>
+        <p>{de ? 'Sie suchen Verstärkung für Microsoft 365, Windows Server oder Support? Ich bin in Hof und offen für einen Umzug. Schreiben Sie mir kurz, worum es geht, und ich zeige Ihnen das passende Projekt.' : 'Need help with Microsoft 365, Windows Server or user support? I am based in Hof and open to relocating. Tell me about the role and I will show you the project that matches it.'}</p>
         <div style="margin-top:16px"><a class="btn y" href={`mailto:${email}`}>{c.contactBtn}</a></div>
       </div>
       <div class="g" style="flex-basis:300px">
