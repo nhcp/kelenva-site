@@ -21,13 +21,14 @@ const roles = [
   'IT-Systemadministrator',
   'Microsoft 365 Administrator',
   'Azure Administrator',
+  'Cloud Support',
 ];
 
 const c = de
   ? {
       title: 'Nazmul Haque · IT-Infrastruktur, Microsoft 365 und Cloud',
       eyebrow: 'IT-Administrator · Microsoft 365 & Infrastruktur · Hof, Deutschland',
-      badge: 'Offen für Stellen als IT-Administrator',
+      badge: 'Offen für IT-Administration, Azure und Cloud-Support',
       lead: 'Microsoft 365, Entra ID, Intune und Windows Server, ergänzt durch DevOps- und Cloud-Kenntnisse. Ich komme aus IT-Support und Systemadministration, deshalb interessiert mich, was passiert, wenn etwas ausfällt, nicht nur, wenn es läuft.',
       seeWork: 'Arbeiten ansehen',
       cv: 'Lebenslauf herunterladen',
@@ -75,7 +76,7 @@ const c = de
       ],
       aboutTitle: 'Über mich.',
       about: 'Ich habe bei Secufy im IT-Support und in der Systemadministration gearbeitet, danach bei MetabrewSociety in der Microsoft-365- und Infrastrukturadministration, und habe dann ein DevOps- und Cloud-Bootcamp abgeschlossen. Ich will wissen, warum etwas funktioniert, deshalb baue ich es nach und bringe es zum Absturz, bis ich es verstehe.',
-      aboutStats: [['Werdegang', 'IT-Support → Microsoft 365 & Infrastruktur'], ['Wohnort', 'Hof, Deutschland'], ['Ich suche', 'IT-Administration, Microsoft 365, Infrastruktur']],
+      aboutStats: [['Werdegang', 'IT-Support → Microsoft 365 & Infrastruktur'], ['Wohnort', 'Hof, Deutschland'], ['Ich suche', 'Microsoft 365, Azure-Administration, Cloud-Support']],
       contactText: 'Sagen Sie mir, welche Stelle am nächsten liegt, und ich schicke Ihnen das passende Lab.',
       contactBtn: 'E-Mail schreiben',
       emailLabel: 'E-Mail',
@@ -83,7 +84,7 @@ const c = de
   : {
       title: 'Nazmul Haque · IT Infrastructure, Microsoft 365 and Cloud',
       eyebrow: 'IT administrator · Microsoft 365 & infrastructure · Hof, Germany',
-      badge: 'Open to IT administrator roles',
+      badge: 'Open to IT, Azure admin and cloud support roles',
       lead: 'Microsoft 365, Entra ID, Intune and Windows Server, backed by DevOps and cloud training. I come from IT support and system administration, so I care about what happens when things fail, not only when they work.',
       seeWork: 'See the work',
       cv: 'Download CV',
@@ -131,7 +132,7 @@ const c = de
       ],
       aboutTitle: 'About.',
       about: 'I worked in IT support and system administration at Secufy, then in Microsoft 365 and infrastructure administration at MetabrewSociety, and finished a DevOps and cloud bootcamp. I like knowing why something works, so I rebuild it and break it until I do.',
-      aboutStats: [['Path', 'IT support → Microsoft 365 & infrastructure'], ['Based in', 'Hof, Germany'], ['Looking for', 'IT administration, Microsoft 365, infrastructure']],
+      aboutStats: [['Path', 'IT support → Microsoft 365 & infrastructure'], ['Based in', 'Hof, Germany'], ['Looking for', 'Microsoft 365, Azure administration, cloud support']],
       contactText: 'Tell me which role is closest and I\'ll send the lab that matches it.',
       contactBtn: 'Email me',
       emailLabel: 'Email',
@@ -239,7 +240,7 @@ const all = [
 
   <h2 class="sec" id="about">{c.aboutTitle}</h2>
   <div class="box" style="margin-top:20px">
-    <p style="font-size:18px">{de ? 'Ich bin IT-Administrator aus Hof mit Schwerpunkt Microsoft 365 und Infrastruktur. Ich löse Probleme gründlich und dokumentiere sie so, dass das Team damit weiterarbeiten kann.' : 'I am an IT administrator based in Hof, focused on Microsoft 365 and infrastructure. I troubleshoot to the root cause and document it so a team can reuse it.'}</p>
+    <p style="font-size:18px">{de ? 'Ich bin IT-Administrator aus Hof mit Erfahrung in Microsoft 365, Entra ID, Windows Server, Infrastruktur und 2nd-Level-Support, ergänzt durch Weiterbildung in DevOps und Azure. Ich suche die Ursache eines Problems und dokumentiere die Lösung, damit das Team sie wiederverwenden kann.' : 'I am an IT administrator based in Hof with experience in Microsoft 365, Entra ID, Windows Server, infrastructure and 2nd-level support, plus DevOps and Azure training. I troubleshoot to the root cause and document the fix so a team can reuse it.'}</p>
     <div class="tr"><span><b>MetabrewSociety</b><br />01/2025 – 03/2026</span><span><b>Microsoft 365 &amp; IT Infrastructure Administrator</b><br />{de ? 'Active Directory und Gruppenrichtlinien, Microsoft 365, Tickets in Jira und ServiceNow, Netzwerk- und VPN-Support.' : 'Active Directory and Group Policy, Microsoft 365, tickets in Jira and ServiceNow, network and VPN support.'}</span></div>
     <div class="tr"><span><b>Secufy</b><br />02/2022 – 05/2024</span><span><b>IT Support &amp; System Administrator</b><br />{de ? 'IT-Support und Administration von Windows, Linux, Servern und Netzwerk, dazu Tests von IoT-Geräten.' : 'IT support and administration of Windows, Linux, servers and network, plus testing of IoT devices.'}</span></div>
   </div>
@@ -252,7 +253,7 @@ const all = [
         ) : (
           <h2 style="font-size:40px;margin-bottom:12px">Hiring?<br /><span class="hl">Let's talk.</span></h2>
         )}
-        <p>{de ? 'Sie suchen Verstärkung für Microsoft 365, Windows Server oder Support? Ich bin in Hof und offen für einen Umzug. Schreiben Sie mir kurz, worum es geht, und ich zeige Ihnen das passende Projekt.' : 'Need help with Microsoft 365, Windows Server or user support? I am based in Hof and open to relocating. Tell me about the role and I will show you the project that matches it.'}</p>
+        <p>{de ? 'Sie suchen Verstärkung für Microsoft 365, Azure-Administration, Cloud-Support oder 2nd-Level-Support? Ich bin in Hof und offen für einen Umzug. Schreiben Sie mir kurz, worum es geht, und ich zeige Ihnen das passende Projekt.' : 'Hiring for Microsoft 365, Azure administration, cloud support or 2nd-level support? I am based in Hof and open to relocating. Tell me about the role and I will show you the project that matches it.'}</p>
         <div style="margin-top:16px"><a class="btn y" href={`mailto:${email}`}>{c.contactBtn}</a></div>
       </div>
       <div class="g" style="flex-basis:300px">
