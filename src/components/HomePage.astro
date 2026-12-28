@@ -17,18 +17,22 @@ const building = items.filter((x) => x.entry.data.status === 'in-progress');
 const link = (slug: string) => items.find((x) => x.entry.slug === slug)?.href ?? `/projects/${slug}/`;
 
 const roles = [
-  'IT-Administrator Microsoft 365',
-  'IT-Systemadministrator',
   'Microsoft 365 Administrator',
+  'IT Administrator',
+  'IT Infrastructure Engineer',
   'Azure Administrator',
-  'Cloud Support',
+  'Junior Cloud Engineer',
+  'Junior DevOps Engineer',
+  'IT Support Engineer',
+  'IT-Systemadministrator',
+  '2nd-Level IT Support',
 ];
 
 const c = de
   ? {
       title: 'Nazmul Haque · IT-Infrastruktur, Microsoft 365 und Cloud',
       eyebrow: 'IT-Administrator · Microsoft 365 & Infrastruktur · Hof, Deutschland',
-      badge: 'Offen für IT-Administration, Azure und Cloud-Support',
+      badge: 'Offen für: Microsoft 365 · IT-Administration · Azure · Cloud & DevOps (Junior) · IT-Support',
       lead: 'Microsoft 365, Entra ID, Intune und Windows Server, ergänzt durch DevOps- und Cloud-Kenntnisse. Ich komme aus IT-Support und Systemadministration, deshalb interessiert mich, was passiert, wenn etwas ausfällt, nicht nur, wenn es läuft.',
       seeWork: 'Arbeiten ansehen',
       cv: 'Lebenslauf herunterladen',
@@ -76,7 +80,7 @@ const c = de
       ],
       aboutTitle: 'Über mich.',
       about: 'Ich habe bei Secufy im IT-Support und in der Systemadministration gearbeitet, danach bei MetabrewSociety in der Microsoft-365- und Infrastrukturadministration, und habe dann ein DevOps- und Cloud-Bootcamp abgeschlossen. Ich will wissen, warum etwas funktioniert, deshalb baue ich es nach und bringe es zum Absturz, bis ich es verstehe.',
-      aboutStats: [['Werdegang', 'IT-Support → Microsoft 365 & Infrastruktur'], ['Wohnort', 'Hof, Deutschland'], ['Ich suche', 'Microsoft 365, Azure-Administration, Cloud-Support']],
+      aboutStats: [['Werdegang', 'IT-Support → Microsoft 365 & Infrastruktur'], ['Wohnort', 'Hof, Deutschland'], ['Ich suche', 'Microsoft 365, Infrastruktur, Azure, Cloud, IT-Support']],
       contactText: 'Sagen Sie mir, welche Stelle am nächsten liegt, und ich schicke Ihnen das passende Lab.',
       contactBtn: 'E-Mail schreiben',
       emailLabel: 'E-Mail',
@@ -84,7 +88,7 @@ const c = de
   : {
       title: 'Nazmul Haque · IT Infrastructure, Microsoft 365 and Cloud',
       eyebrow: 'IT administrator · Microsoft 365 & infrastructure · Hof, Germany',
-      badge: 'Open to IT, Azure admin and cloud support roles',
+      badge: 'Open to: Microsoft 365 · IT administration · Azure · Junior Cloud & DevOps · IT support',
       lead: 'Microsoft 365, Entra ID, Intune and Windows Server, backed by DevOps and cloud training. I come from IT support and system administration, so I care about what happens when things fail, not only when they work.',
       seeWork: 'See the work',
       cv: 'Download CV',
@@ -132,7 +136,7 @@ const c = de
       ],
       aboutTitle: 'About.',
       about: 'I worked in IT support and system administration at Secufy, then in Microsoft 365 and infrastructure administration at MetabrewSociety, and finished a DevOps and cloud bootcamp. I like knowing why something works, so I rebuild it and break it until I do.',
-      aboutStats: [['Path', 'IT support → Microsoft 365 & infrastructure'], ['Based in', 'Hof, Germany'], ['Looking for', 'Microsoft 365, Azure administration, cloud support']],
+      aboutStats: [['Path', 'IT support → Microsoft 365 & infrastructure'], ['Based in', 'Hof, Germany'], ['Looking for', 'Microsoft 365, infrastructure, Azure, cloud, IT support']],
       contactText: 'Tell me which role is closest and I\'ll send the lab that matches it.',
       contactBtn: 'Email me',
       emailLabel: 'Email',
@@ -219,9 +223,12 @@ const all = [
 
   <h2 class="sec">{c.toolboxTitle}</h2>
   <div class="box" style="margin-top:24px">
-    {[[de ? 'Microsoft & Identität' : 'Microsoft and identity', ['Microsoft 365','Entra ID','Active Directory','Group Policy','Conditional Access','MFA','Entra Connect','Intune']],
-      [de ? 'Server & Sicherheit' : 'Servers and security', ['Windows Server','Linux','DNS','DHCP','Veeam','Sysmon','Event Forwarding','PowerShell','Microsoft Graph']],
-      ['Cloud & DevOps', ['AWS','Azure','Docker','Kubernetes','Terraform','Ansible','GitHub Actions','Prometheus','Grafana']]
+    {[['Microsoft 365', ['Exchange Online','Teams','SharePoint','OneDrive','Defender','Purview']],
+      [de ? 'Identität & Geräte' : 'Identity and devices', ['Entra ID','Entra Connect','Active Directory','Group Policy (GPO)','MFA','Conditional Access','RBAC','Intune','Autopilot']],
+      [de ? 'Server & Virtualisierung' : 'Servers and virtualisation', ['Windows Server','Linux','Hyper-V','VMware','Veeam','Sysmon','Event Forwarding','LAPS']],
+      [de ? 'Netzwerk' : 'Networking', ['LAN','VLAN','VPN','Firewall','DNS','DHCP']],
+      [de ? 'Cloud & Automatisierung' : 'Cloud and automation', ['Azure','AWS','PowerShell','Microsoft Graph','Terraform','Ansible','Docker','Kubernetes','GitHub Actions','Prometheus','Grafana']],
+      [de ? 'Service-Management' : 'Service management', ['Jira', de ? '2nd-Level-Support' : '2nd-level support', de ? 'Technische Dokumentation' : 'Technical documentation']]
     ].map(([label, list]) => <div class="toolrow"><b>{label}</b><div>{(list as string[]).map((i) => <span class="tag">{i}</span>)}</div></div>)}
   </div>
 
@@ -240,9 +247,16 @@ const all = [
 
   <h2 class="sec" id="about">{c.aboutTitle}</h2>
   <div class="box" style="margin-top:20px">
-    <p style="font-size:18px">{de ? 'Ich bin IT-Administrator aus Hof mit Erfahrung in Microsoft 365, Entra ID, Windows Server, Infrastruktur und 2nd-Level-Support, ergänzt durch Weiterbildung in DevOps und Azure. Ich suche die Ursache eines Problems und dokumentiere die Lösung, damit das Team sie wiederverwenden kann.' : 'I am an IT administrator based in Hof with experience in Microsoft 365, Entra ID, Windows Server, infrastructure and 2nd-level support, plus DevOps and Azure training. I troubleshoot to the root cause and document the fix so a team can reuse it.'}</p>
-    <div class="tr"><span><b>MetabrewSociety</b><br />01/2025 – 03/2026</span><span><b>Microsoft 365 &amp; IT Infrastructure Administrator</b><br />{de ? 'Active Directory und Gruppenrichtlinien, Microsoft 365, Tickets in Jira und ServiceNow, Netzwerk- und VPN-Support.' : 'Active Directory and Group Policy, Microsoft 365, tickets in Jira and ServiceNow, network and VPN support.'}</span></div>
-    <div class="tr"><span><b>Secufy</b><br />02/2022 – 05/2024</span><span><b>IT Support &amp; System Administrator</b><br />{de ? 'IT-Support und Administration von Windows, Linux, Servern und Netzwerk, dazu Tests von IoT-Geräten.' : 'IT support and administration of Windows, Linux, servers and network, plus testing of IoT devices.'}</span></div>
+    <p style="font-size:18px">{de ? 'Ich bin Microsoft-365- und IT-Infrastruktur-Administrator aus Hof mit Erfahrung in Microsoft 365, Entra ID, Windows Server, Infrastruktur und 2nd-Level-Support, ergänzt durch eine Weiterbildung in DevOps und Azure. Ich suche die Ursache eines Problems und dokumentiere die Lösung, damit das Team sie wiederverwenden kann.' : 'I am a Microsoft 365 and IT infrastructure administrator based in Hof, with experience in Microsoft 365, Entra ID, Windows Server, infrastructure and 2nd-level support, plus DevOps and Azure training. I troubleshoot to the root cause and document the fix so a team can reuse it.'}</p>
+    {(de ? [
+      ['MetaBrewSociety GmbH, Naila', '01/2025 – 03/2026', 'Microsoft 365 & IT Infrastructure Administrator', ['Microsoft 365: Benutzer, Gruppen, Lizenzen, Rollen, Exchange Online, Teams, SharePoint und OneDrive', 'Entra ID, MFA, Conditional Access, rollenbasierte Zugriffe, AD-Synchronisierung und Gruppenrichtlinien', 'Onboarding und Offboarding; Gerätebereitstellung mit Intune und Autopilot', 'Datenschutz und Sicherheit mit Microsoft Defender und Purview', 'Windows Server, DNS, DHCP, VMware, Hyper-V sowie Sicherung und Wiederherstellung mit Veeam', 'LAN, VLAN, VPN und Firewalls', 'Automatisierung mit PowerShell und Microsoft Graph; Monitoring', '2nd-Level-Support in Jira und technische Dokumentation']],
+      ['Secufy GmbH, Mainz', '02/2022 – 05/2024', 'IT Support & System Administrator', ['Windows- und Linux-Arbeitsplätze, Peripherie, Server und interne Systeme', 'Active-Directory-Konten, Zugriffe und Microsoft-365-Dienste', 'Fehlerbehebung bei Hardware, Software, Netzwerk und IoT, mit Dokumentation']],
+    ] : [
+      ['MetaBrewSociety GmbH, Naila', '01/2025 – 03/2026', 'Microsoft 365 & IT Infrastructure Administrator', ['Administered Microsoft 365 users, groups, licences, roles, Exchange Online, Teams, SharePoint and OneDrive', 'Managed Entra ID, MFA, Conditional Access, role-based access, Active Directory sync and Group Policy', 'Handled onboarding and offboarding; deployed devices with Intune and Autopilot', 'Secured and governed data with Microsoft Defender and Purview', 'Operated Windows Server, DNS, DHCP, VMware and Hyper-V; backup and recovery with Veeam', 'Administered and troubleshot LAN, VLAN, VPN and firewalls', 'Automated tasks with PowerShell and Microsoft Graph; monitored availability and performance', 'Provided 2nd-level support in Jira and maintained technical documentation']],
+      ['Secufy GmbH, Mainz', '02/2022 – 05/2024', 'IT Support & System Administrator', ['Maintained Windows and Linux workstations, peripherals, servers and internal systems', 'Managed Active Directory accounts and access, and Microsoft 365 services', 'Resolved and documented hardware, software, network and IoT problems']],
+    ]).map(([firm, dates, job, points]) => <div class="tr"><span><b>{firm}</b><br />{dates}</span><span><b>{job}</b><ul>{(points as string[]).map((x) => <li>{x}</li>)}</ul></span></div>)}
+    <div class="tr"><span><b>{de ? 'Ausbildung' : 'Education'}</b></span><span>DevOps & Cloud Computing Bootcamp, Ironhack (06/2026 – 08/2026)<br />{de ? 'Bachelor in Elektrotechnik und Elektronik' : 'Bachelor of Electrical and Electronic Engineering'}, IIU Chittagong (03/2008 – 02/2012)</span></div>
+    <div class="tr"><span><b>{de ? 'Sprachen' : 'Languages'}</b></span><span>{de ? 'Deutsch (B1 zertifiziert, B2 in Arbeit), Englisch (C1), Bengalisch (Muttersprache)' : 'German (B1 certified, B2 in progress), English (C1), Bengali (native)'}</span></div>
   </div>
 
   <div class="box" id="contact" style="margin-top:80px;padding:32px">
@@ -253,7 +267,7 @@ const all = [
         ) : (
           <h2 style="font-size:40px;margin-bottom:12px">Hiring?<br /><span class="hl">Let's talk.</span></h2>
         )}
-        <p>{de ? 'Sie suchen Verstärkung für Microsoft 365, Azure-Administration, Cloud-Support oder 2nd-Level-Support? Ich bin in Hof und offen für einen Umzug. Schreiben Sie mir kurz, worum es geht, und ich zeige Ihnen das passende Projekt.' : 'Hiring for Microsoft 365, Azure administration, cloud support or 2nd-level support? I am based in Hof and open to relocating. Tell me about the role and I will show you the project that matches it.'}</p>
+        <p>{de ? 'Sie suchen jemanden für Microsoft 365, Windows Server, Azure oder IT-Support? Ich bringe Erfahrung aus zwei Unternehmen in Administration und Support mit und bin auch für Junior-Stellen in Cloud und DevOps offen. Ich bin in Hof und offen für einen Umzug. Schreiben Sie mir kurz, worum es geht, und ich zeige Ihnen das passende Projekt.' : 'Hiring for Microsoft 365, Windows Server, Azure or IT support? I bring administration and support experience from two companies, and I am also open to junior cloud and DevOps roles. I am based in Hof and open to relocating. Tell me about the role and I will show you the project that matches it.'}</p>
         <div style="margin-top:16px"><a class="btn y" href={`mailto:${email}`}>{c.contactBtn}</a></div>
       </div>
       <div class="g" style="flex-basis:300px">
