@@ -23,7 +23,7 @@ facts:
     label: "Worker nodes"
   - value: "5"
     label: "Build phases"
-  - value: "4"
+  - value: "6"
     label: "Break/fix incidents solved"
 highlights:
   - label: "What I built"
@@ -73,8 +73,27 @@ incidents:
     images:
       - src: "/images/projects/voting-app-eks/11-https-cert-live.png"
         caption: "Result page on the real domain over HTTPS"
+  - id: "BF-05"
+    status: "done"
+    title: "First pipeline runs failed"
+    test: "Not a planned test: it happened during the build."
+    rootCause: "The source folders had never been committed, and the Docker Hub token could not push."
+    foundWith: "The failed GitHub Actions runs."
+    fix: "Committed the folders and created a token with push permission. The run succeeded."
+    images:
+      - src: "/images/projects/voting-app-eks/08a-pipeline-history.png"
+        caption: "Pipeline history: two failed runs, then a successful one"
+  - id: "BF-06"
+    status: "done"
+    title: "Vote checkmark disappeared"
+    test: "Not a planned test: it happened during the build."
+    rootCause: "jQuery was loaded over plain HTTP, so the browser blocked it on the HTTPS page."
+    foundWith: "Voting on the HTTPS site."
+    fix: "Loaded jQuery over HTTPS. The checkmark is back."
 security: "Database credentials come from a Kubernetes Secret, and the public address uses a Let’s Encrypt certificate. Known gaps: the pipeline uses stored AWS access keys instead of OIDC, images are tagged latest, and the manifests have no health probes or resource limits."
 ---
+This is the same app as in [Voting App on AWS: Terraform and Ansible](/projects/voting-app-terraform-ansible/), moved from virtual servers to Kubernetes.
+
 ## Architecture
 
 <div class="cs-arch">

@@ -23,7 +23,7 @@ facts:
     label: "Worker-Nodes"
   - value: "5"
     label: "Aufbauphasen"
-  - value: "4"
+  - value: "6"
     label: "Störfälle behoben"
 highlights:
   - label: "Was ich gebaut habe"
@@ -73,8 +73,27 @@ incidents:
     images:
       - src: "/images/projects/voting-app-eks/11-https-cert-live.png"
         caption: "Ergebnisseite auf der eigenen Domain über HTTPS"
+  - id: "BF-05"
+    status: "done"
+    title: "Erste Pipeline-Läufe schlugen fehl"
+    test: "Kein geplanter Test: Der Fehler trat während des Aufbaus auf."
+    rootCause: "Die Quellordner waren nie committet worden, und das Token von Docker Hub durfte nicht pushen."
+    foundWith: "Die fehlgeschlagenen Läufe in GitHub Actions."
+    fix: "Ordner committet und ein Token mit Push-Recht erstellt. Der Lauf war erfolgreich."
+    images:
+      - src: "/images/projects/voting-app-eks/08a-pipeline-history.png"
+        caption: "Pipeline-Verlauf: zwei fehlgeschlagene Läufe, dann ein erfolgreicher"
+  - id: "BF-06"
+    status: "done"
+    title: "Häkchen nach der Abstimmung fehlte"
+    test: "Kein geplanter Test: Der Fehler trat während des Aufbaus auf."
+    rootCause: "jQuery wurde über HTTP geladen, daher blockierte der Browser es auf der HTTPS-Seite."
+    foundWith: "Abstimmen auf der HTTPS-Seite."
+    fix: "jQuery über HTTPS geladen. Das Häkchen ist wieder da."
 security: "Die Datenbank-Zugangsdaten kommen aus einem Kubernetes Secret, die öffentliche Adresse nutzt ein Zertifikat von Let’s Encrypt. Bekannte Lücken: Die Pipeline nutzt gespeicherte AWS-Zugriffsschlüssel statt OIDC, die Images tragen den Tag latest, und die Manifeste haben weder Health Probes noch Ressourcenlimits."
 ---
+Es ist dieselbe App wie in [Voting App auf AWS: Terraform und Ansible](/de/projects/voting-app-terraform-ansible/), von virtuellen Servern auf Kubernetes übertragen.
+
 ## Architektur
 
 <div class="cs-arch">
