@@ -10,7 +10,7 @@ b{color:#ECEEF0}
 .row{display:flex;flex-wrap:wrap;gap:20px}
 .line{border-top:1px solid #2c3136}
 .nav{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;padding:18px 0}
-.logo{display:flex;align-items:center;gap:12px;font-weight:600;color:#ECEEF0}
+.logo{display:flex;align-items:center;gap:12px;font-weight:600;font-size:19px;color:#ECEEF0}
 .logo:hover{text-decoration:none}
 .mark{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;background:#FFD800;color:#14171a}
 .links{display:flex;flex-wrap:wrap;gap:22px;align-items:center;font-size:14px}
