@@ -155,11 +155,16 @@ const urls = { en: '/', de: '/de/' };
         <a class="btn" href="/cv.pdf">{c.cv}</a>
       </div>
     </div>
-    <div class="box g" style="flex-basis:380px">
-      <div class="m">{c.proofTitle}</div>
-      <div style="margin-top:8px">
-        {c.proof.map((x) => <a class="proof" href={link(x.slug)}><b>{x.name}</b><p>{x.text}</p></a>)}
-      </div>
+    <figure class="portrait">
+      <img src="/images/portrait.webp" alt="Mohammad Nazmul Haque" width="800" height="1000" fetchpriority="high" />
+      <figcaption class="m">{de ? 'Hof, Bayern · umzugsbereit' : 'Hof, Bavaria · open to relocate'}</figcaption>
+    </figure>
+  </div>
+
+  <div class="box proofs">
+    <div class="m">{c.proofTitle}</div>
+    <div class="proofgrid">
+      {c.proof.map((x) => <a class="proof" href={link(x.slug)}><b>{x.name}</b><p>{x.text}</p></a>)}
     </div>
   </div>
 
@@ -171,7 +176,7 @@ const urls = { en: '/', de: '/de/' };
   {!de && (
     <div class="box row" style="align-items:center;gap:12px 28px">
       <span class="m"><b>Auf Deutsch</b></span>
-      <p style="margin:0;flex:1 1 420px;font-size:15px">Ich bin IT-Infrastruktur- und Cloud-Engineer mit Erfahrung in QA und IT-Support. Hier zeige ich meine Labs mit eigenen Screenshots, Skripten und den Fehlern, die ich gelöst habe. Ich suche eine Stelle als Hybrid- oder Junior-Cloud-Engineer in Deutschland. <a href="/de/">Zur deutschen Version →</a></p>
+      <p style="margin:0;flex:1 1 420px;font-size:15px">Ich bin IT-Administrator (Schwerpunkt Microsoft 365 und Infrastruktur) mit Erfahrung in QA und IT-Support. Hier zeige ich meine Labs mit eigenen Screenshots, Skripten und den Fehlern, die ich gelöst habe. Ich suche eine Stelle als Hybrid- oder Junior-Cloud-Engineer in Deutschland. <a href="/de/">Zur deutschen Version →</a></p>
     </div>
   )}
 

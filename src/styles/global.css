@@ -73,3 +73,10 @@ b{color:#ECEEF0}
 .proof:hover b{color:#FFD800}
 .proof p{margin:4px 0 0;font-size:14px}
 @media(max-width:700px){.hero h1{font-size:36px}}
+
+.portrait{flex:0 1 360px;margin:0 16px 0 0}
+.portrait img{display:block;width:100%;height:auto;border-radius:16px;box-shadow:16px 16px 0 #FFD800}
+.portrait figcaption{margin-top:28px}
+.proofs{margin-bottom:20px}
+.proofgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 28px}
+@media(max-width:700px){.portrait{flex-basis:100%;max-width:320px;margin:0 auto}}
