@@ -103,3 +103,4 @@ b{color:#ECEEF0}
 .hero .btn{flex:1 1 0;text-align:center}
 }
 @media(max-width:700px){.tr.m{display:none}}
+@media(max-width:700px){.proofgrid{grid-template-columns:1fr 1fr;gap:0 14px}.proof{padding:10px 0;font-size:14px;line-height:1.35}.proof p{display:none}.proof:nth-last-child(2){border-bottom:0}}
