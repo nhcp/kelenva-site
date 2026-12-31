@@ -1,0 +1,63 @@
+<div id="ga-box" hidden>
+  <span id="ga-text">This site uses Google Analytics to count visits. It sets cookies and sends data to Google.</span>
+  <button id="ga-yes" type="button">Accept</button>
+  <button id="ga-no" type="button">Decline</button>
+</div>
+<button id="ga-open" type="button">Cookies</button>
+
+<style>
+  #ga-box { position: fixed; left: 1rem; right: 1rem; bottom: 3.5rem; z-index: 1000; display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; padding: 1rem; background: #151515; color: #fff; border: 1px solid #FFD800; }
+  #ga-box[hidden] { display: none; }
+  #ga-box button, #ga-open { padding: .4rem 1rem; background: #151515; color: #fff; border: 1px solid #FFD800; cursor: pointer; }
+  #ga-open { position: fixed; left: 1rem; bottom: 1rem; z-index: 1000; font-size: .8rem; }
+</style>
+
+<script is:inline>
+  (function () {
+    var ID = "G-DXVZ9J06JB";
+    var box = document.getElementById("ga-box");
+
+    function load() {
+      var s = document.createElement("script");
+      s.async = true;
+      s.src = "https://www.googletagmanager.com/gtag/js?id=" + ID;
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag("js", new Date());
+      window.gtag("config", ID);
+    }
+
+    function removeCookies() {
+      document.cookie.split(";").forEach(function (c) {
+        var name = c.split("=")[0].trim();
+        if (name.indexOf("_ga") !== 0) return;
+        ["", "; domain=.kelenva.com", "; domain=" + location.hostname].forEach(function (d) {
+          document.cookie = name + "=; Max-Age=0; path=/" + d;
+        });
+      });
+    }
+
+    if (document.documentElement.lang.indexOf("de") === 0) {
+      document.getElementById("ga-text").textContent = "Diese Website nutzt Google Analytics, um Besuche zu zählen. Dabei werden Cookies gesetzt und Daten an Google gesendet.";
+      document.getElementById("ga-yes").textContent = "Akzeptieren";
+      document.getElementById("ga-no").textContent = "Ablehnen";
+    }
+
+    var choice = localStorage.getItem("ga-consent");
+    if (choice === "yes") load();
+    if (!choice) box.hidden = false;
+
+    document.getElementById("ga-open").onclick = function () { box.hidden = false; };
+    document.getElementById("ga-yes").onclick = function () {
+      localStorage.setItem("ga-consent", "yes");
+      box.hidden = true;
+      if (!window.gtag) load();
+    };
+    document.getElementById("ga-no").onclick = function () {
+      localStorage.setItem("ga-consent", "no");
+      box.hidden = true;
+      if (window.gtag) { removeCookies(); location.reload(); }
+    };
+  })();
+</script>

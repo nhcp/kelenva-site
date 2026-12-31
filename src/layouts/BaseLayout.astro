@@ -1,4 +1,5 @@
 ---
+import Analytics from "../components/Analytics.astro";
 import '../styles/global.css';
 import '../styles/i18n.css';
 import { ui, prefix } from '../i18n/ui';
@@ -61,5 +62,6 @@ const abs = (path: string) => new URL(path, Astro.site ?? Astro.url).href;
     <footer class="w">
       <div class="foot m"><span>{t.footer[0]}</span><span>{t.footer[1]}</span></div>
     </footer>
-  </body>
+  <Analytics />
+</body>
 </html>
