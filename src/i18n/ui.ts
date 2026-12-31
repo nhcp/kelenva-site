@@ -6,7 +6,7 @@ export const ui = {
   en: {
     metaDescription: 'Hybrid Microsoft infrastructure and system administration (Active Directory, Entra ID, Microsoft 365, Intune, backup, networking) plus Kubernetes and CI/CD. Based in Hof, Germany.',
     nav: { work: 'Work', credentials: 'Credentials', about: 'About', contact: 'Contact' },
-    footer: ['Nazmul Haque · Hof, Germany', 'IT infrastructure · Cloud'],
+    footer: ['Nazmul Haque · Hof, Germany', 'Microsoft 365 · IT infrastructure · Cloud · DevOps'],
     home: 'Home',
     work: 'Work',
     environment: 'Environment',
@@ -47,7 +47,7 @@ export const ui = {
   de: {
     metaDescription: 'Hybride Microsoft-Infrastruktur und Systemadministration (Active Directory, Entra ID, Microsoft 365, Intune, Backup, Netzwerk) sowie Kubernetes und CI/CD. Aus Hof, Deutschland.',
     nav: { work: 'Arbeiten', credentials: 'Zertifikate', about: 'Über mich', contact: 'Kontakt' },
-    footer: ['Nazmul Haque · Hof, Deutschland', 'IT-Infrastruktur · Cloud'],
+    footer: ['Nazmul Haque · Hof, Deutschland', 'Microsoft 365 · IT-Infrastruktur · Cloud · DevOps'],
     home: 'Startseite',
     work: 'Arbeiten',
     environment: 'Umgebung',
