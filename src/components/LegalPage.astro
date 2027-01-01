@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { legal } from '../i18n/legal';
+
+interface Props { page: 'impressum' | 'datenschutz'; lang: 'en' | 'de'; }
+const { page, lang } = Astro.props;
+const de = lang === 'de';
+const imprint = page === 'impressum';
+const title = imprint ? (de ? 'Impressum' : 'Legal notice') : (de ? 'Datenschutzerklärung' : 'Privacy policy');
+
+const sections: [string, string][] = de ? [
+  ['Hosting und Server-Protokolle', 'Diese Website läuft auf einem Server der Hetzner Online GmbH in Deutschland. Beim Aufruf werden technische Daten wie IP-Adresse, Zeitpunkt, aufgerufene Seite und Browserkennung verarbeitet, um die Website auszuliefern und zu schützen (Art. 6 Abs. 1 lit. f DSGVO).'],
+  ['Cloudflare', 'Der Datenverkehr läuft über Cloudflare, Inc. (USA), zum Schutz und zur Auslieferung der Website. Außerdem wird Cloudflare Web Analytics zur Reichweitenmessung ohne Cookies genutzt (Art. 6 Abs. 1 lit. f DSGVO).'],
+  ['Google Analytics', 'Nur mit Ihrer Einwilligung nutze ich Google Analytics 4 der Google Ireland Limited. Dabei werden Cookies gesetzt und Nutzungsdaten wie besuchte Seiten, ungefährer Standort, Gerät sowie Klicks auf den Lebenslauf und auf LinkedIn verarbeitet. Daten können in die USA übermittelt werden (EU-US Data Privacy Framework). Rechtsgrundlage ist Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG. Sie können die Einwilligung jederzeit über die Schaltfläche „Cookies“ widerrufen.'],
+  ['Lokaler Speicher', 'Ihre Cookie-Entscheidung wird in Ihrem Browser gespeichert, bis Sie den Speicher löschen.'],
+  ['Kontakt', 'Wenn Sie mir schreiben, verarbeite ich Ihre Angaben, um Ihre Anfrage zu beantworten, und lösche sie, wenn sie nicht mehr benötigt werden.'],
+  ['Ihre Rechte', 'Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch. Sie können sich bei einer Aufsichtsbehörde beschweren, zum Beispiel beim Bayerischen Landesamt für Datenschutzaufsicht.'],
+] : [
+  ['Hosting and server logs', 'This website runs on a server of Hetzner Online GmbH in Germany. When you open a page, technical data such as IP address, time, requested page and browser type are processed to deliver and protect the site (Art. 6(1)(f) GDPR).'],
+  ['Cloudflare', 'Traffic passes through Cloudflare, Inc. (USA) to protect and deliver the site. Cloudflare Web Analytics is also used to measure visits without cookies (Art. 6(1)(f) GDPR).'],
+  ['Google Analytics', 'Only with your consent, I use Google Analytics 4 by Google Ireland Limited. It sets cookies and processes usage data such as pages visited, approximate location, device, and clicks on the CV and LinkedIn links. Data may be transferred to the USA (EU-US Data Privacy Framework). The legal basis is Art. 6(1)(a) GDPR and Section 25(1) TDDDG. You can withdraw consent at any time with the Cookies button.'],
+  ['Local storage', 'Your cookie choice is saved in your browser until you clear it.'],
+  ['Contact', 'If you write to me, I process your details to answer you and delete them when they are no longer needed.'],
+  ['Your rights', 'You have the right of access, correction, deletion, restriction, data portability and objection. You can complain to a supervisory authority, for example the Bavarian State Office for Data Protection Supervision.'],
+];
+---
+<BaseLayout title={`${title} · Nazmul Haque`} lang={lang} urls={{ en: `/${page}/`, de: `/de/${page}/` }}>
+  <h1>{title}</h1>
+  <p>{imprint ? (de ? 'Angaben gemäß § 5 DDG' : 'Information according to Section 5 DDG') : (de ? 'Verantwortlich:' : 'Controller:')}</p>
+  <p>{legal.name}<br />{legal.street}<br />{legal.city}<br />{de ? 'E-Mail' : 'Email'}: <a href={`mailto:${legal.email}`}>{legal.email}</a></p>
+  {!imprint && sections.map(([h, text]) => (<><h2>{h}</h2><p>{text}</p></>))}
+</BaseLayout>

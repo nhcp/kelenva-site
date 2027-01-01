@@ -59,8 +59,8 @@ const abs = (path: string) => new URL(path, Astro.site ?? Astro.url).href;
     </header>
     <div class="line"></div>
     <main class="w"><slot /></main>
-    <footer class="w">
-      <div class="foot m"><span>{t.footer[0]}</span><span>{t.footer[1]}</span></div>
+    <footer class="w" style="padding-bottom:56px">
+      <div class="foot m"><span>{t.footer[0]}</span><span>{t.footer[1]}</span><span><a href={`${p}/impressum/`}>{lang === 'de' ? 'Impressum' : 'Legal notice'}</a> · <a href={`${p}/datenschutz/`}>{lang === 'de' ? 'Datenschutz' : 'Privacy'}</a></span></div>
     </footer>
   <Analytics />
 </body>

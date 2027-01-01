@@ -169,7 +169,7 @@ const all = [
       <p class="lead">{c.lead}</p>
       <div class="row" style="gap:12px;margin-top:26px">
         <a class="btn y" href={`${p}/projects/`}>{c.seeWork}</a>
-        <a class="btn" href="/cv.pdf?v=2">{c.cv}</a>
+        <a class="btn" href={de ? '/cv-de.pdf?v=3' : '/cv.pdf?v=3'}>{c.cv}</a>
       </div>
     </div>
     <figure class="portrait">

@@ -44,6 +44,14 @@
       document.getElementById("ga-no").textContent = "Ablehnen";
     }
 
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[href]");
+      if (!a || !window.gtag) return;
+      var href = a.getAttribute("href");
+      if (/\/cv(-de)?\.pdf/.test(href)) window.gtag("event", "cv_download", { file_name: href.split("?")[0] });
+      if (href.indexOf("linkedin.com/") !== -1) window.gtag("event", "linkedin_click");
+    });
+
     var choice = localStorage.getItem("ga-consent");
     if (choice === "yes") load();
     if (!choice) box.hidden = false;
