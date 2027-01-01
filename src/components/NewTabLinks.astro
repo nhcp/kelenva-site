@@ -1,0 +1,9 @@
+<script is:inline>
+  document.querySelectorAll("a[href]").forEach(function (a) {
+    var url = new URL(a.getAttribute("href"), location.href);
+    if (url.protocol !== "https:" && url.protocol !== "http:"\) return;
+    if (url.host === location.host && !url.pathname.endsWith(".pdf")) return;
+    a.target = "_blank";
+    a.rel = "noopener";
+  });
+</script>

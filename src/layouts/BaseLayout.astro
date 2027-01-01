@@ -1,4 +1,5 @@
 ---
+import NewTabLinks from "../components/NewTabLinks.astro";
 import Analytics from "../components/Analytics.astro";
 import '../styles/global.css';
 import '../styles/i18n.css';
@@ -63,5 +64,6 @@ const abs = (path: string) => new URL(path, Astro.site ?? Astro.url).href;
       <div class="foot m"><span>{t.footer[0]}</span><span>{t.footer[1]}</span><span><a href={`${p}/impressum/`}>{lang === 'de' ? 'Impressum' : 'Legal notice'}</a> · <a href={`${p}/datenschutz/`}>{lang === 'de' ? 'Datenschutz' : 'Privacy'}</a></span></div>
     </footer>
   <Analytics />
+<NewTabLinks />
 </body>
 </html>
